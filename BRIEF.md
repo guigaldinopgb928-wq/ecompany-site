@@ -47,7 +47,7 @@ reta), com bordas arredondadas, laca branca brilhante e reflexo azul nas bordas.
 6. Quem lidera: foto do Guilherme de braços cruzados (recorte do site oficial, 300 px:
    pedir a versão em alta) saindo por cima do cartão + contorno do E.
 7. Planos: Ecom / Performance / AI Master, filtros e "Ver detalhes".
-8. Avaliações do Google (`avaliacoes.js`): placar + parede de cartões que sobe devagar.
+8. Clientes (`#avaliacoes`): 4 depoimentos reais (escritos no `index.html`) numa parede que sobe devagar + cartão do perfil no Google; links e avaliações do Google entram em `avaliacoes.js`.
    Sem link e sem avaliação, a seção NÃO aparece publicada. Com o link do perfil e ainda
    sem avaliação (perfil novo): só o convite "Já é cliente? Conte no Google." No localhost
    mostra cartões marcados "Exemplo" (`?av=novo` mostra o convite).
@@ -82,8 +82,10 @@ enquanto uma tela está aberta.
   "Não somos uma agência de marketing", "acesso direto aos sócios, com checkpoints
   quinzenais", "entregue em até 14 dias ... 90 dias de acompanhamento", "testado em
   nossas próprias empresas / com nosso próprio capital", "se não conseguirmos ajudar,
-  seremos honestos". NÃO usados (não confirmados): depoimentos do site oficial e a
-  "garantia de 30 dias".
+  seremos honestos". Depoimentos do site oficial (Carlos Mendes, Juliana Silva, Roberto
+  Almeida, Marina Costa): **confirmados como reais e autorizados pelo Guilherme em 21/12/2026**,
+  usados como depoimentos de clientes (nunca como avaliação do Google). NÃO usada (não
+  confirmada): a "garantia de 30 dias".
 - WhatsApp oficial: **(15) 99671-3345** (no código: 5515996713345, em `formulario.js`).
 - Instagram: @ecompany_digital.
 
@@ -163,11 +165,22 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   carrega; sem desfoque animado no texto; vórtice no mesmo desenho num quadrado menor; sem
   `mix-blend-mode` no clarão. Visual conferido quadro a quadro contra a versão anterior.
 
-**Google Meu Negócio:** kit completo em `google-meu-negocio/` (textos, serviços, produtos,
-5 postagens, fotos). Criar e verificar o perfil depende do login e da verificação do dono.
+**Rodada 7 (21/12/2026, publicada): Google e clientes.**
+- Perfil da Empresa no Google **criado** na conta Google do Guilherme (código da loja
+  05427266921426128009): E‑Company · Consultoria empresarial (+ Consultoria em Marketing,
+  Webdesigner, Empresa de Software) · sem endereço público, área Sorocaba e Região Metropolitana ·
+  seg a sáb 9h–18h · telefone, WhatsApp, site, Instagram · descrição · 10 serviços · agendamento
+  on‑line e português · logo, capa e 4 fotos. **Falta a verificação (só o dono):** até lá o perfil
+  não aparece no Google e não existe link público nem link de avaliação.
+- Site: seção "Clientes" sempre à vista (também sem JavaScript), item "Clientes" no menu,
+  cartão do perfil no Google; botões do Google só aparecem quando os links forem preenchidos em
+  `avaliacoes.js`.
 
-**Pendências com o cliente:** criar/verificar o perfil no Google + mandar o link (e as
-avaliações reais, quando vierem) · área de atendimento e horário · foto do Guilherme em alta
+**Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
+fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
+
+**Pendências com o cliente:** verificar o perfil no Google + mandar o link do perfil e o de
+avaliação (e as avaliações reais, quando vierem) · foto do Guilherme em alta
 resolução, sem fundo · links públicos da Juli Modas e da Hamburgueria, se forem ao ar ·
 confirmar que Ferrari e Transbordo aceitam aparecer como clientes ·
 ID do Google Analytics 4 (G-...) · ID do Pixel da Meta · loja Shopify ativa para a Monver ·

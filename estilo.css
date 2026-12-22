@@ -690,25 +690,27 @@ html:not(.js) .mf-pino { position: relative; height: auto; padding: 120px 0; }
   transform: translateX(-50%) translateY(calc((.5 - var(--fp, .5)) * 36px));
 }
 
-/* ---------- AVALIAÇÕES DO GOOGLE ---------- */
+/* ---------- CLIENTES (depoimentos + perfil no Google) ---------- */
 .avaliacoes { padding: 30px 0 110px; }
 .avaliacoes[hidden] { display: none; }
 .av-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
 .av-google { display: flex; align-items: center; gap: 16px; width: fit-content; margin-top: 30px; padding: 16px 22px 16px 18px; border-radius: 20px; background: #fff; border: 1px solid #e2e4ea; box-shadow: 0 24px 40px -34px rgba(11, 28, 67, .4); }
+.av-lead { max-width: 440px; margin-top: 22px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
 .av-g { width: 40px; height: 40px; flex: none; }
 .av-placar p { display: flex; align-items: baseline; gap: 10px; }
 .av-nota { font-family: var(--f-display); font-weight: 900; font-style: italic; font-size: 32px; letter-spacing: -.04em; color: var(--navy); line-height: 1; }
 .av-estrelas { color: #f2a900; font-size: 18px; letter-spacing: 2px; }
 .av-total { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+.av-info { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-2); opacity: .8; }
 .av-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.av-acoes[hidden] { display: none; }
 .av-link { font-size: 14.5px; font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-.av-aviso { display: none; max-width: 430px; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #fff4d6; color: #6b4b00; font-size: 13px; line-height: 1.45; }
-.av-aviso code { font-size: 12px; }
-.av-exemplo .av-aviso { display: block; }
 /* perfil novo, ainda sem avaliação: só o convite */
 .av-novo .av-grid { grid-template-columns: 1fr; max-width: 760px; }
 .av-novo-txt { max-width: 520px; margin-top: 22px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-.av-rolo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; height: 560px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
+/* parada (sem JavaScript ou com "reduzir movimento") a parede mostra tudo; rolando, ganha altura fixa */
+.av-rolo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.av-rola .av-rolo { height: 560px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
 .av-col { display: grid; gap: 16px; }
 .av-rola .av-col { animation: av-sobe 40s linear infinite; }
 .av-rola .av-col.b { animation-duration: 48s; animation-direction: reverse; }
@@ -716,11 +718,11 @@ html:not(.js) .mf-pino { position: relative; height: auto; padding: 120px 0; }
 @keyframes av-sobe { to { transform: translateY(calc(-50% - 8px)); } }
 .av-card { padding: 22px 22px 20px; border-radius: 20px; background: #fff; border: 1px solid #e2e4ea; box-shadow: 0 24px 40px -34px rgba(11, 28, 67, .4); }
 .av-est { color: #f2a900; letter-spacing: 2px; font-size: 15px; }
+.av-destaque { padding-left: 12px; border-left: 3px solid var(--blue); font-family: var(--f-display); font-weight: 800; font-size: 19px; line-height: 1.18; letter-spacing: -.02em; color: var(--navy); }
+.av-dep blockquote { margin-top: 14px; }
 .av-card blockquote { margin: 10px 0 16px; font-size: 16px; line-height: 1.5; color: var(--ink); }
 .av-card footer b { display: block; font-size: 14px; color: var(--navy); }
 .av-card footer span { font-size: 12.5px; color: var(--ink-2); }
-.av-exemplo .av-card { border: 1.5px dashed #c3cadb; box-shadow: none; }
-.av-exemplo .av-card footer span { color: #9a6b00; font-weight: 700; }
 
 /* ---------- TELAS PRÓPRIAS (Consultor E, Projetos) ---------- */
 html.tela-aberta { overflow: hidden; }
@@ -932,7 +934,7 @@ html.tela-aberta { overflow: hidden; }
 @media (max-width: 900px) {
   .tr { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
   .av-grid { grid-template-columns: 1fr; }
-  .av-rolo { height: 480px; }
+  .av-rola .av-rolo { height: 480px; }
   .co-palco { grid-template-columns: 1fr; width: calc(100% - 20px); height: calc(100% - 64px); padding: 0 0 10px; }
   .co-ficha { display: none; }
   .tela-topo { height: 64px; width: calc(100% - 32px); }
@@ -957,8 +959,9 @@ html.tela-aberta { overflow: hidden; }
   .founder .portrait { order: 3; min-height: 300px; margin-top: 4px; }
   .founder .photo { bottom: -26px; width: min(100%, 310px); }
   .avaliacoes { padding: 10px 0 70px; }
-  .av-rolo { grid-template-columns: 1fr; height: 470px; }
-  .av-col.b { display: none; }
+  .av-rolo { grid-template-columns: 1fr; }
+  .av-rola .av-rolo { height: 470px; }
+  .av-destaque { font-size: 17.5px; }
   .av-card blockquote { font-size: 15px; }
   .pf-in { padding: 14px 0 60px; }
   .pf-head { margin-bottom: 30px; }

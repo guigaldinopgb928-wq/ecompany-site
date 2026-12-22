@@ -92,6 +92,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
       <a href="#plataforma">Plataforma</a>
       <a href="#planos">Planos</a>
+      <a href="#avaliacoes">Clientes</a>
       <a href="#projetos" data-tela="projetos">Projetos</a>
       <a href="#metodo">Método</a>
       <a href="#sobre">Sobre</a>
@@ -476,28 +477,51 @@
   <p class="plans-note">Escopo, canais e condições são confirmados na primeira conversa com a E&#8209;Company.</p>
 </section>
 
-<!-- ================= AVALIAÇÕES DO GOOGLE (dados em avaliacoes.js; sem dados reais, a seção não aparece) ================= -->
-<section class="avaliacoes" id="avaliacoes" aria-labelledby="av-t" hidden>
+<!-- ================= CLIENTES: depoimentos reais + perfil no Google (links e avaliações do Google em avaliacoes.js) ================= -->
+<section class="avaliacoes" id="avaliacoes" aria-labelledby="av-t">
   <div class="wrap av-grid">
     <div class="av-head">
-      <p class="eyebrow" data-reveal>Avaliações</p>
+      <p class="eyebrow" data-reveal>Clientes</p>
       <h2 class="display" id="av-t" data-reveal="lines"><span class="ln"><span>Não é a gente</span></span><span class="ln accent"><span>que diz.</span></span></h2>
+      <p class="av-lead" data-reveal>Lojistas que já passaram pela E&#8209;Company, com as palavras deles. Depoimentos publicados com autorização.</p>
       <div class="av-google" data-reveal>
         <svg class="av-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
         <div class="av-placar">
-          <p><b class="av-nota"></b><span class="av-estrelas" aria-hidden="true"></span></p>
-          <small class="av-total">Avaliações no Google</small>
+          <p><b class="av-nota">Google</b><span class="av-estrelas" aria-hidden="true"></span></p>
+          <small class="av-total">Perfil da Empresa no Google</small>
+          <small class="av-info">E&#8209;Company · Consultoria empresarial · seg a sáb, 9h às 18h</small>
         </div>
       </div>
-      <div class="av-acoes" data-reveal>
+      <div class="av-acoes" data-reveal hidden>
         <a class="cta cta-sm" data-av="perfil" href="#" target="_blank" rel="noopener">Ver no Google <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="av-link" data-av="avaliar" href="#" target="_blank" rel="noopener">Já é cliente? Deixe a sua avaliação</a>
+        <a class="av-link" data-av="avaliar" href="#" target="_blank" rel="noopener">Já é cliente? Avalie no Google</a>
       </div>
-      <p class="av-aviso">Cartões de exemplo: aparecem só no seu computador até as avaliações reais entrarem em <code>avaliacoes.js</code>.</p>
     </div>
-    <div class="av-rolo" data-reveal role="group" aria-label="Avaliações de clientes">
-      <ul class="av-col"></ul>
-      <ul class="av-col b"></ul>
+    <div class="av-rolo" data-reveal role="group" aria-label="Depoimentos de clientes">
+      <ul class="av-col">
+        <li class="av-card av-dep" data-n="1">
+          <p class="av-destaque">De R$&nbsp;15‑20 mil para mais de R$&nbsp;250 mil por mês</p>
+          <blockquote>“Em 6 meses, saímos de R$&nbsp;15-20 mil por mês para mais de R$&nbsp;250 mil em faturamento. A estrutura que a Ecompany trouxe foi fundamental para esse crescimento.”</blockquote>
+          <footer><b>Carlos Mendes</b><span>Loja de Eletrônicos Premium · Eletrônicos</span></footer>
+        </li>
+        <li class="av-card av-dep" data-n="3">
+          <p class="av-destaque">Custos 30% menores</p>
+          <blockquote>“A assessoria estratégica nos ajudou a identificar gargalos que nunca teríamos visto sozinhos. Reduzimos custos em 30% e aumentamos a margem de lucro significativamente.”</blockquote>
+          <footer><b>Roberto Almeida</b><span>Beleza Natural · Beleza e Cosméticos</span></footer>
+        </li>
+      </ul>
+      <ul class="av-col b">
+        <li class="av-card av-dep" data-n="2">
+          <p class="av-destaque">CAC pela metade, LTV três vezes maior</p>
+          <blockquote>“Profissionalização foi a palavra-chave. Saímos do ‘achismo’ para uma gestão baseada em dados. Nosso CAC caiu pela metade e o LTV triplicou.”</blockquote>
+          <footer><b>Marina Costa</b><span>Gourmet Express · Alimentos</span></footer>
+        </li>
+        <li class="av-card av-dep" data-n="4">
+          <p class="av-destaque">Fora da dependência de tráfego pago</p>
+          <blockquote>“Antes, dependíamos 100% de tráfego pago. Hoje temos processos estruturados, equipe treinada e uma operação que funciona mesmo quando não estou presente.”</blockquote>
+          <footer><b>Juliana Silva</b><span>Fashion Style · Moda</span></footer>
+        </li>
+      </ul>
     </div>
   </div>
 </section>

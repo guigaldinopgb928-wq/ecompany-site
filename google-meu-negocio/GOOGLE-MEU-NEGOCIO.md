@@ -5,13 +5,18 @@ Nada inventado. O que está marcado **[CONFIRMAR]** só você sabe.
 
 ---
 
-## 1. O que só você pode fazer (uns 10 minutos)
+## 1. Situação (21/12/2026)
 
-1. Abra **business.google.com** com a conta Google da empresa e toque em **Adicionar empresa**.
-2. **Verificação:** o Google pede um vídeo curto do local de trabalho (às vezes ligação ou SMS).
-   Só o dono consegue fazer essa parte.
-3. Quer que eu preencha o resto? Entre na conta Google no navegador do app, me avise,
-   e eu colo tudo isto. Senha e código de verificação ficam com você.
+**Perfil criado e preenchido** em business.google.com, na sua conta Google: nome, categorias,
+área de atendimento (Sorocaba e Região Metropolitana, sem endereço público), horário seg a sáb
+9h–18h, telefone, WhatsApp, site, Instagram, descrição, serviços, logo, capa e 4 fotos.
+
+**Só você pode fazer:** a **verificação**. Abra business.google.com > E‑Company >
+**Fazer verificação**. O Google pede o seu endereço de correspondência (não aparece para
+ninguém) e depois um vídeo curto, ligação ou SMS. Até verificar, o perfil não aparece no Google.
+
+Depois de verificado, me mande os dois links (Compartilhar perfil e Pedir avaliações) e eu
+ponho os botões no site.
 
 ---
 
@@ -20,12 +25,12 @@ Nada inventado. O que está marcado **[CONFIRMAR]** só você sabe.
 | Campo | O que colocar |
 |---|---|
 | Nome | **E‑Company** (o Google não aceita palavra‑chave no nome; "Aceleração empresarial" vai na descrição) |
-| Categoria principal | **Consultor de negócios** |
-| Categorias extras | Consultor de marketing · Serviço de marketing na internet · Web designer · Empresa de software (escolha o nome mais parecido que o Google mostrar) |
-| Como atende | **Área de atendimento, sem endereço público.** O Google pede um endereço para verificar, mas não mostra. Áreas: **[CONFIRMAR]** (ex.: Sorocaba e região, Estado de São Paulo) |
+| Categoria principal | **Consultoria empresarial** (nome que o Google usa) |
+| Categorias extras | Consultoria em Marketing · Webdesigner · Empresa de Software |
+| Como atende | **Área de atendimento, sem endereço público.** O Google pede um endereço para verificar, mas não mostra. Áreas: **Sorocaba e Região Metropolitana de Sorocaba** |
 | Telefone e WhatsApp | (15) 99671‑3345 |
 | Site | https://ecompanyoficial.com (troque pelo site novo quando o domínio apontar para ele) |
-| Horário | **[CONFIRMAR]** |
+| Horário | **Seg a sáb, 9h às 18h** (domingo fechado) |
 | Data de abertura | **[CONFIRMAR]** |
 | Redes | Instagram: https://instagram.com/ecompany_digital |
 | Link de agendamento | https://wa.me/5515996713345 |
