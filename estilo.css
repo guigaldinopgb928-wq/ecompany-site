@@ -82,6 +82,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes ab-portal { from { --ab-r: -140px; } to { --ab-r: 160vmax; } }
 @keyframes ab-some { to { opacity: 0; } }
 #abertura > * { position: absolute; margin: 0; pointer-events: none; }
+/* cada efeito ganha a própria camada e é desenhado UMA vez, logo que a tela aparece;
+   depois só gira, cresce e some (sem redesenhar no meio da animação) */
+.ab-luz, .ab-vortice, .ab-linha, .ab-flash, .ab-anel, .ab-texto, .ab-marca, .ab-sub, .ab-barra i, .ab-pular { will-change: transform, opacity; }
+/* enquanto o 3D carrega (a luz respirando) e no ensaio, cada efeito fica desenhado quase invisível (1%):
+   a placa de vídeo já deixa tudo pronto e nada engasga na primeira vez que aparece */
+.abrindo:is(:not(.ab-on), .ab-ensaio) :is(.ab-vortice, .ab-linha, .ab-flash, .ab-anel, .ab-marca, .ab-sub, .ab-pular, .world-tabs, .hero-title, .hero-cta, .dots) { opacity: .01 !important; }
 .ab-luz, .ab-vortice, .ab-flash, .ab-anel { left: 50%; top: 43%; translate: -50% -50%; border-radius: 50%; }
 .ab-luz {
   width: min(115vw, 1150px); aspect-ratio: 1;
@@ -89,14 +95,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   animation: ab-luz 1.4s var(--ease-out) both paused; animation-delay: calc(.05s - var(--abt) * 1s);
 }
 @keyframes ab-luz { from { opacity: 0; transform: scale(.5); } 60% { opacity: 1; transform: scale(1.06); } to { opacity: .85; transform: scale(1); } }
-.abrindo:not(.ab-on) .ab-luz { animation: ab-espera 1.4s ease-in-out infinite alternate; }
+.abrindo:is(:not(.ab-on), .ab-ensaio) .ab-luz { animation: ab-espera 1.4s ease-in-out infinite alternate; }
 @keyframes ab-espera { from { opacity: .08; transform: scale(.5); } to { opacity: .3; transform: scale(.56); } }
 /* feixes de luz em espiral que convergem para o centro e "viram" o E */
 .ab-vortice {
-  width: min(160vmax, 2200px); aspect-ratio: 1;
+  width: min(96vmax, 1320px); aspect-ratio: 1;
   background: conic-gradient(from 0deg, transparent 0 7%, rgba(100, 167, 255, .95) 13%, transparent 21% 32%, rgba(160, 205, 255, .85) 39%, transparent 47% 57%, rgba(61, 139, 255, .95) 65%, transparent 73% 82%, rgba(190, 220, 255, .8) 89%, transparent 96%);
-  -webkit-mask: radial-gradient(circle, transparent 17%, #000 19%, #000 20.5%, transparent 22.5% 28%, #000 29.5%, transparent 32% 38%, #000 39%, transparent 40.5%);
-  mask: radial-gradient(circle, transparent 17%, #000 19%, #000 20.5%, transparent 22.5% 28%, #000 29.5%, transparent 32% 38%, #000 39%, transparent 40.5%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 40.1%, #000 44.8%, #000 48.3%, transparent 53% 66%, #000 69.5%, transparent 75.4% 89.6%, #000 91.9%, transparent 95.5%);
+  mask: radial-gradient(circle closest-side, transparent 40.1%, #000 44.8%, #000 48.3%, transparent 53% 66%, #000 69.5%, transparent 75.4% 89.6%, #000 91.9%, transparent 95.5%);
   animation: ab-vortice .98s cubic-bezier(.5, 0, .3, 1) both paused; animation-delay: calc(0s - var(--abt) * 1s);
 }
 @keyframes ab-vortice { from { opacity: 0; transform: rotate(-220deg) scale(1.25); } 22% { opacity: 1; } 84% { opacity: .95; } to { opacity: 0; transform: rotate(150deg) scale(.12); } }
@@ -108,7 +114,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @keyframes ab-linha { from { opacity: 0; transform: scaleX(0); } 30% { opacity: 1; } 70% { opacity: .85; transform: scaleX(1); } to { opacity: 0; transform: scaleX(1) scaleY(.4); } }
 .ab-flash {
-  width: 95vmax; aspect-ratio: 1; mix-blend-mode: screen;
+  width: 95vmax; aspect-ratio: 1;
   background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(180, 215, 255, .55) 11%, rgba(61, 139, 255, .2) 28%, transparent 54%);
   animation: ab-flash .62s cubic-bezier(.2, .8, .2, 1) both paused; animation-delay: calc(.84s - var(--abt) * 1s);
 }
@@ -124,14 +130,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   left: 0; right: 0; top: var(--ab-ty, 68%); display: grid; justify-items: center; gap: 13px; text-align: center;
   animation: ab-texto-sai .36s cubic-bezier(.5, 0, .75, 0) both paused; animation-delay: calc(var(--abs) * -1s);
 }
-@keyframes ab-texto-sai { to { opacity: 0; transform: translateY(-16px); filter: blur(6px); } }
+@keyframes ab-texto-sai { to { opacity: 0; transform: translateY(-16px); } }
 .ab-marca {
   font-family: var(--f-display); font-weight: 900; font-style: italic; line-height: 1;
   font-size: clamp(28px, 3.5vw, 48px); letter-spacing: .2em; padding-left: .2em;
   background: linear-gradient(180deg, #fff 35%, #a8c8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: ab-marca .85s var(--ease-out) both paused; animation-delay: calc(1.02s - var(--abt) * 1s);
 }
-@keyframes ab-marca { from { opacity: 0; letter-spacing: .8em; padding-left: .8em; filter: blur(14px); } }
+@keyframes ab-marca { from { opacity: 0; letter-spacing: .8em; padding-left: .8em; } }
 .ab-sub {
   display: flex; align-items: center; gap: 14px;
   font-size: 11px; font-weight: 800; letter-spacing: .34em; text-transform: uppercase; color: #a9bfe9;
@@ -152,6 +158,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media not ((hover: hover) and (pointer: fine)) { .ab-toque { display: inline; } }
 /* o topo do site entra quando o portal abre */
 .abrindo:not(.ab-sai) :is(.world-tabs, .hero-title, .hero-cta, .dots, .arrow) { opacity: 0; }
+/* camadas próprias desde o começo: quando o portal abre, os textos do topo já estão desenhados */
+.abrindo :is(.world-tabs, .hero-title, .hero-cta, .dots, .hero-word .l) { will-change: transform, opacity; }
 .hero.chegou :is(.world-tabs, .hero-title, .hero-cta, .dots) { animation: subir 1s var(--ease-out) backwards; }
 .hero.chegou .world-tabs { animation-delay: .18s; }
 .hero.chegou .hero-title { animation-delay: .3s; }
@@ -249,7 +257,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero[data-world="marketing"] .world.marketing,
 .hero[data-world="tech"] .world.tech,
 .hero[data-world="gestao"] .world.gestao { opacity: 1; transform: none; }
-.pulso { stroke-dasharray: 6 94; stroke-dashoffset: 100; animation: pulso 6s linear infinite; filter: drop-shadow(0 0 6px #7cc0ff); }
+.world > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* os pulsos ficam numa camada própria: redesenhar o traço que corre não redesenha o fundo desfocado */
+.w-pulsos { will-change: transform; }
+.pulso { stroke-dasharray: 6 94; stroke-dashoffset: 100; animation: pulso 6s linear infinite paused; filter: drop-shadow(0 0 6px #7cc0ff); }
+/* só o universo à mostra anima os pulsos; durante a abertura (que cobre o topo) todos ficam parados */
+.hero[data-world="marketing"] .world.marketing .pulso,
+.hero[data-world="tech"] .world.tech .pulso,
+.hero[data-world="gestao"] .world.gestao .pulso { animation-play-state: running; }
+.abrindo:not(.ab-sai) .pulso { animation-play-state: paused !important; }
 .pulso.p2 { animation-duration: 8.5s; animation-delay: -3s; }
 @keyframes pulso { to { stroke-dashoffset: 0; } }
 

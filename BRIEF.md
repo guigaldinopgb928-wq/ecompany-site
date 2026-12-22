@@ -149,6 +149,20 @@ guigaldinopgb928-9129, projeto ecompany-site). Sobe só uma cópia limpa dos arq
   públicos novos: site-cfp-construtora, site-tatiane-imoveis, cardapio-hamburgueria,
   monver-loja-shopify, site-trevor-store; `solido` virou `escudo-digital`.
 
+**Rodada 6 (21/12/2026, publicada): abertura fluida.** No computador do cliente (placa integrada)
+a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s (o limite da tela).
+- O maior peso eram os pulsos de luz do topo: cada quadro redesenhava o fundo desfocado inteiro.
+  Cada universo agora tem 2 camadas (`.world > svg` parado + `.w-pulsos` por cima); só o universo
+  à mostra anima e, durante a abertura, os pulsos ficam parados. O topo, depois da abertura,
+  também ficou mais leve (77 → 135 quadros/s).
+- `e3d.js`: espera os shaders com `compileAsync` + desenho de ensaio antes do 1º quadro; o relógio
+  da abertura só anda depois de um quadro rápido (classe `ab-ensaio`); relógio elástico (engasgo
+  isolado vira pausa, não pulo; aparelho lento segue no tempo real); qualidade adaptativa só
+  depois da abertura; aparelho muito lento abre o portal em 5 s.
+- CSS da abertura: cada efeito em camada própria (`will-change`), desenhado a 1% enquanto o 3D
+  carrega; sem desfoque animado no texto; vórtice no mesmo desenho num quadrado menor; sem
+  `mix-blend-mode` no clarão. Visual conferido quadro a quadro contra a versão anterior.
+
 **Google Meu Negócio:** kit completo em `google-meu-negocio/` (textos, serviços, produtos,
 5 postagens, fotos). Criar e verificar o perfil depende do login e da verificação do dono.
 

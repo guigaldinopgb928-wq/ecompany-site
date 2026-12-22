@@ -287,7 +287,7 @@ function iniciar() {
 
   /* ---------- estado global ---------- */
   let W = 1, H = 1;
-  let tempo = 0, ultimo = performance.now();
+  let tempo = 0, ultimo = performance.now(), ritmo = 1 / 60;
   let introIni = null;
   let varreduraIni = -10; // passada de luz pelo E
   let proximaVarredura = 4;
@@ -468,24 +468,41 @@ function iniciar() {
       ultimo = Math.max(ultimo, agora);
       return;
     }
-    // relógio real para as animações (terminam na hora mesmo se o aparelho
-    // pular quadros); dt limitado só para a suavização
     // (o 1º carimbo pode vir ANTES do fim da preparação: nunca deixar dt < 0)
-    const dt = clamp((agora - ultimo) / 1000, 0, 0.05);
+    const dtReal = Math.max(0, (agora - ultimo) / 1000);
+    const dt = clamp(dtReal, 0, 0.05);
     ultimo = Math.max(ultimo, agora);
-    tempo = agora / 1000;
+    // relógio elástico: um engasgo isolado vira uma pausa (a animação continua de onde
+    // estava, sem pular um pedaço); num aparelho lento por natureza o tempo segue real
+    // (o limite vem do ritmo dos quadros ANTERIORES: o próprio engasgo não se libera)
+    tempo += Math.min(dtReal, Math.max(0.05, ritmo * 2.5));
+    ritmo = lerp(ritmo, Math.min(dtReal, 1), 0.25);
     if (introIni === null) introIni = tempo + (ab.ativa ? 0.06 : 0.15);
 
-    // abertura: começa no 1º quadro, escreve o relógio no CSS, abre o portal
+    // abertura: escreve o relógio no CSS e abre o portal.
+    // Ensaio geral: os primeiros quadros desenham a pose inicial (t = 0) e o relógio
+    // só começa quando o navegador já entrega um quadro rápido. O 1º quadro com
+    // tudo à mostra costuma ser lento; se o relógio já estivesse andando, as barras
+    // do E pulariam metade do caminho de uma vez.
     let abT = 0, abM = 1;
     if (ab.ativa && !ab.fim) {
       if (ab.ini === null) {
-        ab.ini = tempo;
-        varreduraIni = tempo + AB_IMPACTO + 0.08;
-        if (hero) hero.giroIni = tempo + AB_IMPACTO;
-        html.classList.add("ab-on");
+        ab.ensaio = (ab.ensaio || 0) + 1;
+        if (ab.ensaio === 1) {
+          ab.iniReal = agora;
+          html.classList.add("ab-on", "ab-ensaio");
+        }
+        introIni = tempo + 0.06; // barras paradas longe enquanto o relógio não anda
+        if (ab.pedir || (ab.ensaio >= 3 && dtReal < 0.034) || agora - ab.iniReal > 1200) {
+          html.classList.remove("ab-ensaio");
+          ab.ini = tempo;
+          varreduraIni = tempo + AB_IMPACTO + 0.08;
+          if (hero) hero.giroIni = tempo + AB_IMPACTO;
+        }
       }
-      abT = tempo - ab.ini;
+      abT = ab.ini === null ? 0 : tempo - ab.ini;
+      // aparelho muito lento (o relógio elástico esticaria demais): abre o portal assim mesmo
+      if (agora - ab.iniReal > 5000) ab.pedir = true;
       if (ab.sai === null && (abT >= AB_SAI || ab.pedir)) {
         ab.sai = tempo;
         html.classList.add("ab-sai");
@@ -509,7 +526,8 @@ function iniciar() {
     }
 
     // qualidade adaptativa: se o aparelho sofrer, baixa a resolução uma vez
-    if (amostras < 90) {
+    // (medida depois da abertura: trocar a resolução no meio dela daria um tranco)
+    if (amostras < 90 && (!ab.ativa || ab.fim)) {
       amostras++;
       somaDt += dt;
       if (amostras === 90 && somaDt / 90 > 0.028 && qualidade === 1) {
@@ -709,11 +727,29 @@ function iniciar() {
       vazioAntes = true;
     }
   }
-  // compila os shaders antes do 1º quadro (senão a abertura "pula" no travamento)
+  // Prepara tudo ANTES do 1º quadro: espera os shaders ficarem prontos (o navegador
+  // compila em paralelo, sem travar a página) e faz um desenho de ensaio, que manda
+  // as malhas e as texturas para a placa de vídeo. Só então o relógio da abertura
+  // começa, então ela não "pula" nos primeiros quadros. Enquanto isso a tela de
+  // entrada mostra a luz respirando. Com teto: se demorar demais, começa assim mesmo.
+  let partiu = false;
+  const partir = () => {
+    if (partiu) return;
+    partiu = true;
+    try {
+      renderer.render(scene, camera); // ensaio: nada aparece, o clear vem no mesmo instante
+      renderer.clear();
+    } catch (e) {}
+    ultimo = performance.now();
+    tempo = ultimo / 1000;
+    requestAnimationFrame(quadro);
+  };
   try {
-    renderer.compile(scene, camera);
-  } catch (e) {}
-  requestAnimationFrame(quadro);
+    renderer.compileAsync(scene, camera).then(partir, partir);
+  } catch (e) {
+    partir();
+  }
+  setTimeout(partir, 2500);
   window.__e3d = { scene, camera, renderer, hero, todas }; // diagnóstico
 
   canvas.addEventListener("webglcontextlost", (e) => {
