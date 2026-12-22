@@ -134,6 +134,21 @@ Chave de API do Google AI Studio: **deve ser trocada** (foi exposta no chat); fi
 guigaldinopgb928-9129, projeto ecompany-site). Sobe só uma cópia limpa dos arquivos do site
 (sem `.env`, BRIEF, testes, referências). O domínio ecompanyoficial.com não foi mexido.
 
+**Rodada 5 (21/12/2026, publicada):**
+- Planos: o filtro (Ecom / Performance / AI Master) e o "Ver detalhes" centralizam o plano
+  escolhido ao lado de uma ficha com "Entra no plano", "Como funciona" e "Não entra". Só o E
+  daquele plano aparece (`e3d.js`: `visible` sempre true/false; E's escondidos durante a troca).
+- Pixel da Meta pronto em `consentimento.js`, **PIXEL_ID vazio**: só carrega depois do
+  "Aceitar", sem correspondência avançada, com apenas plano e origem nos eventos. Recusar apaga
+  `_fbp`/`_fbc`. A política de privacidade já cita o Pixel.
+- Monver (loja React + Shopify) no capítulo 01 do portfólio, em cartão largo.
+- Segurança: publicação montada por `scripts/montar-publicacao.mjs` (pasta limpa + `vercel.json`
+  com CSP por hash, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy). Nenhuma chave
+  no código publicado.
+- GitHub: código do site no repositório **privado** `ecompany-site` (fora do portfólio). Projetos
+  públicos novos: site-cfp-construtora, site-tatiane-imoveis, cardapio-hamburgueria,
+  monver-loja-shopify, site-trevor-store; `solido` virou `escudo-digital`.
+
 **Google Meu Negócio:** kit completo em `google-meu-negocio/` (textos, serviços, produtos,
 5 postagens, fotos). Criar e verificar o perfil depende do login e da verificação do dono.
 
@@ -141,7 +156,8 @@ guigaldinopgb928-9129, projeto ecompany-site). Sobe só uma cópia limpa dos arq
 avaliações reais, quando vierem) · área de atendimento e horário · foto do Guilherme em alta
 resolução, sem fundo · links públicos da Juli Modas e da Hamburgueria, se forem ao ar ·
 confirmar que Ferrari e Transbordo aceitam aparecer como clientes ·
-ID do Google Analytics 4 (G-...) · razão social, CNPJ e e-mail
+ID do Google Analytics 4 (G-...) · ID do Pixel da Meta · loja Shopify ativa para a Monver ·
+login no GitHub para foto, nome e projetos fixados · razão social, CNPJ e e-mail
 para rodapé/privacidade/termos · se o diagnóstico é gratuito · se a verba de anúncio é
 sempre à parte · se "14 dias + 90 dias de acompanhamento" vale para todos os planos · foto do
 Guilherme em alta resolução · casos reais (com autorização) · revisão jurídica da política e
