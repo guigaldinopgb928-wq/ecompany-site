@@ -65,7 +65,8 @@ enquanto uma tela está aberta.
 - **Projetos** (`#tela-projetos`, v4): índice com 3 capítulos. **01 Lojas e cardápios:** Trevor
   Store (destaque: site + celular com a página de links), Juli Modas e Nossa Hamburgueria
   (sem link público: quadros que se revezam e "Ver ao vivo com um especialista", que abre o
-  Consultor). **02 Sites e plataformas:** CFP Construtora, Tatiane Imóveis, Éther Nº 01
+  Consultor), Monver e Sushi Verse (sushi-verse-galdino.vercel.app, cardápio de restaurante
+  japonês, cartão largo invertido, link aberto). **02 Sites e plataformas:** CFP Construtora, Tatiane Imóveis, Éther Nº 01
   (ether-parfum.vercel.app), Paulo César Ferrari Advocacia, Comunidade Transbordo, TJ‑SP Study.
   **03 Gestão, sistemas e IA:** painel "A gente também escreve o sistema" com CRM E‑Company,
   Monver, loja e estoque sob medida, PropScale, agente de IA no WhatsApp, prospecção B2B;
@@ -175,6 +176,13 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
 - Site: seção "Clientes" sempre à vista (também sem JavaScript), item "Clientes" no menu,
   cartão do perfil no Google; botões do Google só aparecem quando os links forem preenchidos em
   `avaliacoes.js`.
+
+**Rodada 8 (22/12/2026, publicada): Sushi Verse e menu.**
+- Sushi Verse no capítulo 01 do portfólio (4 quadros dos pratos se revezando, `img/projetos/sushi-*.webp`,
+  fotos tiradas do próprio site publicado), em cartão largo com a imagem à direita.
+- Pulo pelo menu: `section[id] { scroll-margin-top }` para o título da seção não pousar encostado
+  no menu (antes, "Plataforma" pousava colado nele).
+- O Guilherme gostou da seção Clientes e pediu que ela fique publicada (está no ar desde a rodada 7).
 
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
