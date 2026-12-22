@@ -1,0 +1,148 @@
+# BRIEF — Site E-Company
+
+**O que é:** site institucional da E-Company (marketing, tecnologia e gestão para
+e-commerces), fiel à imagem e ao HTML de referência enviados e ao *master prompt* da
+experiência E-Company. Cliente: **Guilherme Henrique, fundador** (por isso o aviso de
+"site conceito" saiu do rodapé).
+
+**Para quem:** donos e gestores de e-commerce que querem estrutura, tecnologia e
+performance.
+
+**Chamada única:** "Mais do que marketing. Um modelo completo de crescimento."
+
+**A estrela:** o símbolo **E** da marca em **3D de verdade** (WebGL, `e3d.js`), feito a
+partir do desenho oficial do logo (barras de cima e de baixo com a curva, barra do meio
+reta), com bordas arredondadas, laca branca brilhante e reflexo azul nas bordas. Sem
+ícones ao redor no hero.
+
+**O que o E faz (movimento-assinatura):**
+0. **Tela de entrada (~2,7 s, 1ª visita da sessão):** fundo azul escuro, feixes de luz em
+   espiral convergem, as 3 barras chegam de longe e se encaixam no centro; clarão + anéis de
+   luz + giro de 360°; "E-COMPANY / Marketing · Tecnologia · Gestão" e barra de carregamento;
+   o portal abre a partir do E, que voa girando até o topo do site. Clique, toque, rolagem ou
+   tecla pulam. Não aparece com "reduzir movimento", sem 3D ou com âncora na URL.
+1. **Abertura no topo:** as 3 barras chegam voando do fundo, girando, e se encaixam.
+2. **Flutua** o tempo todo (respira, inclina) e **segue o mouse** de leve.
+3. **Giro de 360°** a cada troca Marketing / Tech / Gestão (v4: Gestão no lugar de Lojas), com as barras se abrindo no meio
+   do giro. A cor do reflexo muda com o universo.
+4. **Passada de luz:** de tempos em tempos um brilho corre pela superfície.
+5. **Viagem:** ao rolar, o E sai do hero, dá uma volta e pousa ao lado de
+   "Mais do que marketing" (seção 2), com sombra que aparece no pouso. **Também no
+   celular** (v4). No toque, o E "olha em volta" sozinho no lugar de seguir o mouse.
+6. **Planos:** um E pequeno entra girando em cada cartão; gira de novo ao passar o mouse
+   (no celular, ao tocar).
+7. **Fecho:** o E entra girando e acompanha o mouse.
+
+**Jornada (cenas):**
+1. Hero (3 universos: MARKETING, TECH, GESTÃO): palavra gigante atrás do E, fundo próprio
+   (raios de luz / planos e circuitos / órbitas), trilhas de luz, abas, setas, pontos
+   com troca automática a cada 7,5 s.
+2. A E-Company (off-white): o E pousa; lista editorial de 7 serviços (número, nome, uma
+   frase; no mouse, uma faixa azul entra da esquerda). Sem quadradinhos.
+3. Números: +80 Mi · +250 novos e-commerces · 2 anos · 6 projetos (contagem animada).
+4. Onde trava: 4 dores em letra grande; na rolagem, uma linha azul risca a dor e a
+   resposta aparece ao lado (Lojas / Marketing / Gestão / Tech).
+5. Manifesto (fundo escuro, presa por 1 tela): "Não somos agência de marketing..." com as
+   palavras acendendo na rolagem e um E em contorno girando atrás.
+6. Quem lidera: foto do Guilherme de braços cruzados (recorte do site oficial, 300 px:
+   pedir a versão em alta) saindo por cima do cartão + contorno do E.
+7. Planos: Ecom / Performance / AI Master, filtros e "Ver detalhes".
+8. Avaliações do Google (`avaliacoes.js`): placar + parede de cartões que sobe devagar.
+   Sem link e sem avaliação, a seção NÃO aparece publicada. Com o link do perfil e ainda
+   sem avaliação (perfil novo): só o convite "Já é cliente? Conte no Google." No localhost
+   mostra cartões marcados "Exemplo" (`?av=novo` mostra o convite).
+9. Método M.E.T.O: "Plano pronto em até 14 dias. 90 dias de acompanhamento".
+10. Dúvidas: 6 perguntas diretas, respostas de 1 a 2 frases.
+11. Fecho: "Estratégia que sai do papel." + "Falar com um especialista" e "Ver portfólio".
+    Rodapé com WhatsApp, Instagram, privacidade, termos e preferências de cookies.
+
+**Telas próprias (`telas.js`, `<dialog>`):** abrem num círculo de luz a partir do botão,
+ganham endereço (#consultor, #projetos) e o "voltar" fecha. O E 3D para de desenhar
+enquanto uma tela está aberta.
+- **Consultor E** (`#tela-consultor`): todo botão de contato (`data-consultor="..."`) abre
+  aqui, e a saudação muda conforme o botão (plano, área do topo, portfólio, especialista).
+  À esquerda, a ficha se preenche em tempo real; no celular, uma barrinha de progresso.
+- **Projetos** (`#tela-projetos`, v4): índice com 3 capítulos. **01 Lojas e cardápios:** Trevor
+  Store (destaque: site + celular com a página de links), Juli Modas e Nossa Hamburgueria
+  (sem link público: quadros que se revezam e "Ver ao vivo com um especialista", que abre o
+  Consultor). **02 Sites e plataformas:** CFP Construtora, Tatiane Imóveis, Éther Nº 01
+  (ether-parfum.vercel.app), Paulo César Ferrari Advocacia, Comunidade Transbordo, TJ‑SP Study.
+  **03 Gestão, sistemas e IA:** painel "A gente também escreve o sistema" com CRM E‑Company,
+  Monver, loja e estoque sob medida, PropScale, agente de IA no WhatsApp, prospecção B2B;
+  demonstração ao vivo (sistema com dado de cliente não fica aberto). Tour 3D retirado.
+  Rótulo "Cliente" só em Ferrari e Transbordo (repositório diz "cliente real"); Monver =
+  "projeto autoral". No celular, as fotos passeiam e os quadros trocam sozinhos. Fotos em
+  `img/projetos/`.
+
+**Dados reais / sem inventar:**
+- Preços: **Ecom R$ 1.200/mês** (único com valor). **Performance = "Valor sob consulta".**
+  **AI Master = "Proposta personalizada".** Sem selo "Mais escolhido".
+- Números e textos: tirados das referências enviadas pelo cliente e do site oficial
+  (ecompanyoficial.com): "+80 Milhões de Reais Gerados", "+250 Novos E-Commerces",
+  "Não somos uma agência de marketing", "acesso direto aos sócios, com checkpoints
+  quinzenais", "entregue em até 14 dias ... 90 dias de acompanhamento", "testado em
+  nossas próprias empresas / com nosso próprio capital", "se não conseguirmos ajudar,
+  seremos honestos". NÃO usados (não confirmados): depoimentos do site oficial e a
+  "garantia de 30 dias".
+- WhatsApp oficial: **(15) 99671-3345** (no código: 5515996713345, em `formulario.js`).
+- Instagram: @ecompany_digital.
+
+**Formulário (`diagnostico.html`):** reserva para quem está sem JavaScript (com JavaScript, os
+botões abrem o Consultor E). Os links levam para cá já com o
+interesse marcado (`?plano=`, `?quero=`, `?origem=`). 3 etapas: **Você** (nome, cargo; se não for o
+dono, nome do dono) · **Empresa** (nome, nicho, o que vende, faturamento mensal, site/Instagram) ·
+**Objetivo** (criar loja, melhorar loja, marketing/tráfego, criativos, IA/automação, gestão,
+portfólio, orientação + plano de interesse + mensagem). No fim, abre o WhatsApp com uma mensagem
+organizada. **As respostas não ficam salvas no site** (sem servidor, banco ou cookie). Limite: o
+contato só chega se a pessoa tocar em "enviar" no WhatsApp.
+
+**Copy (v2, 21/12/2026):** fala direto com o dono de e-commerce, sem explicar demais e sem
+promessa. Dores reais: depender do marketplace, loja que não vende, não saber quanto sobra,
+fazer tudo na mão. Botões: "Quero vender mais", "Quero automatizar minha loja", "Quero minha
+loja vendendo". Hífens de "E-Company"/"e-commerce" no texto não quebram linha (U+2011).
+
+**Consultor E (`consultor.js`):** pergunta aberta (texto livre, com leitura de palavras-chave)
+ou lista, depois canal, faturamento e verba de anúncio. Regras em `recomendar()`:
+sem faturamento e sem verba = "Ainda não é a hora" (com 3 passos e link de orientação);
+até R$ 50 mil = Ecom (Performance se já investe e quer escalar/automatizar/tem 2 canais);
+R$ 50–100 mil = Performance; R$ 100–500 mil = Performance (AI Master se a dor é gestão ou
+operação manual); acima de R$ 500 mil = AI Master. Roda só no navegador (não é IA, não envia
+nada). Depois da indicação pede nome e loja (ou @) e abre o WhatsApp com a ficha inteira
+(interesse, situação, canal, faturamento, verba, indicação). v4: poucas saídas (sem o atalho
+"Prefiro falar direto no WhatsApp" e sem "Ver o plano" no resultado); no fim, uma cortina azul
+se fecha com o E e "Abrindo o seu WhatsApp", e o WhatsApp abre na mesma aba. O que a pessoa digita nunca vira HTML.
+
+**Cookies e Google Analytics (`consentimento.js`):** aviso depois da abertura, com Aceitar /
+Recusar / Personalizar. GA4 só carrega depois do "Aceitar" (modo de consentimento com tudo
+negado; anúncios sempre negados; endereço enviado sem dados do formulário). Eventos:
+`clique_cta` (origem), `consultor_resultado` (plano), `generate_lead` (plano, origem).
+**ID do GA4 ainda vazio (GA_ID)**: sem ele, nada é medido.
+Páginas: `privacidade.html` (LGPD) e `termos.html`.
+
+**Paleta:** azul profundo #06143B / #081A43 · elétrico #1457FF · céu #64A7FF ·
+off-white #F5F4F0 · **verde-menta #8CF8D0 só nos CTAs**.
+
+**Técnica:** HTML + CSS + JS puro; Three.js r181 dentro de `vendor/` (sem CDN).
+Sem WebGL, sem JavaScript ou com "reduzir movimento", o site aparece completo com o E
+desenhado em SVG (`img/e-marca.svg`) e nada se mexe.
+
+**Imagens:** nenhuma gerada por IA (custo 0). O E e os ícones são feitos em código.
+Chave de API do Google AI Studio: **deve ser trocada** (foi exposta no chat); fica só em
+`.env`, nunca no site.
+
+**Publicado (v4, 21/12/2026):** https://ecompany-site-steel.vercel.app (Vercel, conta
+guigaldinopgb928-9129, projeto ecompany-site). Sobe só uma cópia limpa dos arquivos do site
+(sem `.env`, BRIEF, testes, referências). O domínio ecompanyoficial.com não foi mexido.
+
+**Google Meu Negócio:** kit completo em `google-meu-negocio/` (textos, serviços, produtos,
+5 postagens, fotos). Criar e verificar o perfil depende do login e da verificação do dono.
+
+**Pendências com o cliente:** criar/verificar o perfil no Google + mandar o link (e as
+avaliações reais, quando vierem) · área de atendimento e horário · foto do Guilherme em alta
+resolução, sem fundo · links públicos da Juli Modas e da Hamburgueria, se forem ao ar ·
+confirmar que Ferrari e Transbordo aceitam aparecer como clientes ·
+ID do Google Analytics 4 (G-...) · razão social, CNPJ e e-mail
+para rodapé/privacidade/termos · se o diagnóstico é gratuito · se a verba de anúncio é
+sempre à parte · se "14 dias + 90 dias de acompanhamento" vale para todos os planos · foto do
+Guilherme em alta resolução · casos reais (com autorização) · revisão jurídica da política e
+dos termos.

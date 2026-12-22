@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<!--
+  E-Company — site institucional.
+  O "E" é um objeto 3D real (WebGL, e3d.js) desenhado sobre as vagas [data-e]:
+  monta na abertura, levita, segue o mouse, gira na troca de universo e viaja
+  com a rolagem até a seção 2. Sem WebGL/JS, as imagens .e-static aparecem.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Company — Crescimento digital para o seu e-commerce</title>
+  <meta name="description" content="E-Company: gestão completa para e-commerce. Tráfego pago, criativos, loja própria, tecnologia, IA e números, com um time só e um plano só.">
+  <meta name="theme-color" content="#081a43">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <script>
+    // "js" liga as animações; "gl-cedo" esconde o E desenhado enquanto o 3D
+    // prepara (se o 3D não vier em 2,5 s, o CSS mostra o desenho de volta).
+    (function (h) {
+      h.classList.add("js");
+      try {
+        var c = document.createElement("canvas");
+        if ((c.getContext("webgl2") || c.getContext("webgl")) && !matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("gl-cedo");
+      } catch (e) {}
+      // ABERTURA: 1ª visita da sessão, sem âncora na URL, com 3D e movimento.
+      // (o e3d.js conduz; se o 3D não começar em 4,5 s, a tela some sozinha)
+      try {
+        if (h.classList.contains("gl-cedo") && !location.hash && !sessionStorage.getItem("ec-abertura")) {
+          h.classList.add("abrindo");
+          setTimeout(function () { if (!h.dataset.ab) h.classList.remove("abrindo"); }, 4500);
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
+  <link rel="modulepreload" href="vendor/three/three.core.min.js">
+</head>
+<body>
+
+<!-- ABERTURA: tela de entrada (o E 3D se monta aqui e voa para o topo do site) -->
+<div id="abertura" aria-hidden="true">
+  <div class="ab-luz"></div>
+  <div class="ab-vortice"></div>
+  <div class="ab-linha"></div>
+  <div class="ab-anel"></div>
+  <div class="ab-anel a2"></div>
+  <div class="ab-flash"></div>
+  <div class="ab-texto">
+    <p class="ab-marca">E&#8209;COMPANY</p>
+    <p class="ab-sub">Marketing <i></i> Tecnologia <i></i> Gestão</p>
+    <div class="ab-barra"><i></i></div>
+  </div>
+  <p class="ab-pular"><span class="ab-mouse">Clique para pular</span><span class="ab-toque">Toque para pular</span></p>
+</div>
+
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="emark" viewBox="0 0 160 178"><path d="M9 46Q3 46 3 40C3 23 20 5 44 5H151Q157 5 157 11C157 28 140 46 116 46ZM9 70H126Q132 70 132 76V102Q132 108 126 108H9Q3 108 3 102V76Q3 70 9 70ZM9 131H151Q157 131 157 137C157 154 140 172 116 172H9Q3 172 3 166V137Q3 131 9 131Z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path d="M6.5 12h11"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h4l10 5V5L7 10H3Zm4 4 2 6h3l-2-5M20.5 9.5a4 4 0 0 1 0 5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12.5l10 5 10-5M2 16.5l10 5 10-5"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 3.5h14L21 9M3 9v1.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9H3ZM5 14.5V21h14v-6.5M10 21v-4.5h4V21"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V10M15 20V5M20 20v-9"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3.5 11.8 8.2 16.5 10l-4.7 1.8L10 16.5l-1.8-4.7L3.5 10l4.7-1.8L10 3.5ZM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14Z"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9M19.5 4v5h-5M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15M4.5 20v-5h5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6L4.5 19.5Z"/><path d="M9 10.5c.3 1.9 2.1 3.8 4.2 4.3l1.3-1.2 1.7.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <filter id="brilho" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+</svg>
+
+<!-- ================= MENU ================= -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#inicio" aria-label="E-Company, início"><svg viewBox="0 0 160 178" aria-hidden="true"><use href="#emark"/></svg><span>E&#8209;COMPANY</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+      <a href="#plataforma">Plataforma</a>
+      <a href="#planos">Planos</a>
+      <a href="#projetos" data-tela="projetos">Projetos</a>
+      <a href="#metodo">Método</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a class="cta cta-sm nav-cta" href="diagnostico.html?origem=menu" data-consultor="especialista">Falar com um especialista <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO: 3 universos numa seção só ================= -->
+<section class="hero" id="inicio" data-world="marketing" aria-label="E-Company">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="worlds" aria-hidden="true">
+    <!-- Marketing: feixes de luz curvos -->
+    <svg class="world marketing" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#147fff">
+        <path d="M-100 540Q230 100 600 145T1520 10" stroke-width="18" opacity=".22" filter="url(#brilho)"/>
+        <path d="M-100 540Q230 100 600 145T1520 10" stroke-width="1.6" opacity=".75"/>
+        <path d="M-80 690Q500 330 870 450T1530 220" stroke-width="2" opacity=".28"/>
+        <path d="M-100 710Q600 465 1020 490T1510 300" stroke-width="11" opacity=".2" filter="url(#brilho)"/>
+        <path d="M-80 675Q540 470 850 555T1520 300" stroke-width="3" opacity=".55"/>
+      </g>
+      <g fill="none" stroke="#bfe0ff" stroke-linecap="round">
+        <path class="pulso" pathLength="100" d="M-100 540Q230 100 600 145T1520 10" stroke-width="3"/>
+        <path class="pulso p2" pathLength="100" d="M-80 675Q540 470 850 555T1520 300" stroke-width="3.5"/>
+      </g>
+      <path d="M0 180Q330 80 720 180T1440 115" fill="none" stroke="#5579c0" opacity=".14"/>
+    </svg>
+    <!-- Tech: planos diagonais e trilhas de circuito -->
+    <svg class="world tech" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+      <g fill="#102c49" stroke="#446d9a" stroke-width="1.2" opacity=".55">
+        <path d="M-130 720 540 40 650 40-20 720Z"/><path d="M-20 720 650 40 820 40 150 720Z" fill="#0d233d"/>
+        <path d="M870 800 1440 230 1550 230 980 800Z"/><path d="M980 800 1550 230 1690 230 1120 800Z" fill="#0d233d"/>
+      </g>
+      <g stroke="#62a9e6" opacity=".32" fill="none">
+        <path d="M0 530H180L260 450H440M1020 170H1190L1260 100H1440"/>
+        <path d="M0 560H200L290 470H440M1020 200H1200L1290 110H1440"/>
+      </g>
+      <g fill="none" stroke="#9fd8ff" stroke-linecap="round">
+        <path class="pulso" pathLength="100" d="M0 530H180L260 450H440" stroke-width="3"/>
+        <path class="pulso p2" pathLength="100" d="M1020 200H1200L1290 110H1440" stroke-width="3"/>
+      </g>
+    </svg>
+    <!-- Gestão: órbitas (tudo girando em torno do número) -->
+    <svg class="world gestao" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#8393ff" transform="rotate(-24 735 400)">
+        <ellipse cx="735" cy="400" rx="810" ry="270" stroke-width="1" opacity=".5"/>
+        <ellipse cx="735" cy="400" rx="900" ry="340" stroke-width="2" opacity=".3"/>
+        <ellipse cx="735" cy="400" rx="730" ry="215" stroke-width="13" opacity=".16" filter="url(#brilho)"/>
+        <ellipse cx="735" cy="400" rx="980" ry="420" stroke-width="1" opacity=".2"/>
+        <ellipse class="pulso" pathLength="100" cx="735" cy="400" rx="810" ry="270" stroke="#d3d9ff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="world-tabs" role="tablist" aria-label="Áreas da E-Company">
+      <button role="tab" id="tab-0" aria-selected="true" aria-controls="hero-painel" data-slide="0">Marketing</button>
+      <button role="tab" id="tab-1" aria-selected="false" aria-controls="hero-painel" data-slide="1" tabindex="-1">Tech</button>
+      <button role="tab" id="tab-2" aria-selected="false" aria-controls="hero-painel" data-slide="2" tabindex="-1">Gestão</button>
+      <span class="tab-ind" aria-hidden="true"></span>
+    </div>
+
+    <div class="stage">
+      <div class="hero-word" aria-hidden="true">MARKETING</div>
+      <div class="halo" aria-hidden="true"></div>
+      <div class="hero-slot e-slot" data-e="hero"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="Símbolo E da E-Company" width="214" height="222"></div>
+      <button class="arrow prev" type="button" aria-label="Área anterior"><svg class="icon"><use href="#i-chevron"/></svg></button>
+      <button class="arrow next" type="button" aria-label="Próxima área"><svg class="icon"><use href="#i-chevron"/></svg></button>
+    </div>
+
+    <div class="hero-copy" id="hero-painel" role="tabpanel" aria-labelledby="tab-0">
+      <h1 class="hero-title">
+        <span class="copy on" data-w="0">Anúncio que só dá clique não paga boleto. <strong>O nosso tem que vender e deixar lucro.</strong></span>
+        <span class="copy" data-w="1">Atendimento, pedidos e relatórios no automático, com IA. <strong>Menos operação na mão, mais margem.</strong></span>
+        <span class="copy" data-w="2">Faturar não é lucrar. <strong>Custo, margem e estoque na mesa todo mês, com sistema próprio.</strong></span>
+      </h1>
+      <a class="cta hero-cta" href="diagnostico.html?quero=marketing&amp;origem=topo-marketing" data-consultor="topo-marketing"><span class="cta-lbl">Quero vender mais</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <div class="dots" aria-label="Escolher área">
+        <button class="dot" type="button" data-slide="0" aria-label="Marketing" aria-current="true"><i></i></button>
+        <button class="dot" type="button" data-slide="1" aria-label="Tech" aria-current="false"><i></i></button>
+        <button class="dot" type="button" data-slide="2" aria-label="Gestão" aria-current="false"><i></i></button>
+      </div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 55" preserveAspectRatio="none" aria-hidden="true"><path d="M0 37C330-35 660 24 935 28S1250 19 1440 0V55H0Z" fill="currentColor"/></svg>
+</section>
+
+<!-- ================= A E-COMPANY (o E pousa aqui) ================= -->
+<section class="model" id="plataforma">
+  <div class="wrap model-grid">
+    <div class="model-slot e-slot" data-e="model"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="" width="214" height="222" loading="lazy"></div>
+    <div class="model-copy">
+      <p class="eyebrow" data-reveal>A E&#8209;Company</p>
+      <h2 class="display" data-reveal="lines">
+        <span class="ln"><span>Mais do que marketing.</span></span>
+        <span class="ln accent"><span>Um modelo completo</span></span>
+        <span class="ln accent"><span>de crescimento.</span></span>
+      </h2>
+      <p class="lead" data-reveal>Marketing, loja, tecnologia e gestão com um time só. No lugar de cinco fornecedores que não se falam.</p>
+      <ol class="servicos" aria-label="O que a E-Company faz">
+        <li class="sv" data-reveal style="--d:0ms"><span class="sv-n">01</span><b>Tráfego pago</b><span class="sv-d">Anúncio medido em venda, não em clique.</span></li>
+        <li class="sv" data-reveal style="--d:60ms"><span class="sv-n">02</span><b>Criativos e vídeos</b><span class="sv-d">Feitos para vender, não para enfeitar.</span></li>
+        <li class="sv" data-reveal style="--d:120ms"><span class="sv-n">03</span><b>Loja e site</b><span class="sv-d">Loja própria, rápida e com a sua margem.</span></li>
+        <li class="sv" data-reveal style="--d:180ms"><span class="sv-n">04</span><b>Análise de métricas</b><span class="sv-d">O que cada real investido trouxe de volta.</span></li>
+        <li class="sv" data-reveal style="--d:240ms"><span class="sv-n">05</span><b>Ferramentas e automação</b><span class="sv-d">O trabalho repetido sai da sua mão.</span></li>
+        <li class="sv" data-reveal style="--d:300ms"><span class="sv-n">06</span><b>Inteligência artificial</b><span class="sv-d">Onde a IA vale a pena. E onde não vale.</span></li>
+        <li class="sv" data-reveal style="--d:360ms"><span class="sv-n">07</span><b>Consultoria e gestão</b><span class="sv-d">Decisão com número, direto com os sócios.</span></li>
+      </ol>
+      <a class="cta cta-sm model-cta" href="diagnostico.html?origem=solucoes" data-consultor="solucoes" data-reveal>Quero um plano para a minha loja <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NÚMEROS (fonte: ecompanyoficial.com) ================= -->
+<section class="numbers wrap" aria-label="A E-Company em números">
+  <div class="num" data-reveal><strong><span class="cnt" data-to="80" data-pre="+" data-suf=" Mi">+80 Mi</span></strong><span>em reais gerados</span></div>
+  <div class="num" data-reveal style="--d:80ms"><strong><span class="cnt" data-to="250" data-pre="+">+250</span></strong><span>novos e&#8209;commerces</span></div>
+  <div class="num" data-reveal style="--d:160ms"><strong><span class="cnt" data-to="2" data-suf=" anos">2 anos</span></strong><span>vendendo e escalando</span></div>
+  <div class="num" data-reveal style="--d:240ms"><strong><span class="cnt" data-to="6">6</span></strong><span>grandes projetos lançados</span></div>
+</section>
+
+<!-- ================= ONDE TRAVA: a dor é riscada na rolagem e a resposta aparece ================= -->
+<section class="travas wrap" id="cenarios" aria-labelledby="tr-t">
+  <div class="sec-head">
+    <p class="eyebrow" data-reveal>Onde a gente entra</p>
+    <h2 class="display" id="tr-t" data-reveal="lines"><span class="ln"><span>Onde o seu e&#8209;commerce trava.</span></span><span class="ln accent"><span>E o que muda.</span></span></h2>
+  </div>
+  <ol class="tr-lista">
+    <li class="tr"><span class="tr-tag">Lojas</span><p class="tr-dor"><span class="sr">Hoje: </span><span class="tr-risco">Só vende em marketplace.</span></p><p class="tr-sol"><span class="sr">Com a E&#8209;Company: </span>Loja própria, com a margem na sua mão.</p></li>
+    <li class="tr"><span class="tr-tag">Marketing</span><p class="tr-dor"><span class="sr">Hoje: </span><span class="tr-risco">Tem loja, mas não vende.</span></p><p class="tr-sol"><span class="sr">Com a E&#8209;Company: </span>Oferta, página e anúncio que viram pedido.</p></li>
+    <li class="tr"><span class="tr-tag">Gestão</span><p class="tr-dor"><span class="sr">Hoje: </span><span class="tr-risco">Vende, mas não sabe quanto sobra.</span></p><p class="tr-sol"><span class="sr">Com a E&#8209;Company: </span>Custo, margem e caixa claros todo mês.</p></li>
+    <li class="tr"><span class="tr-tag">Tech</span><p class="tr-dor"><span class="sr">Hoje: </span><span class="tr-risco">Faz tudo na mão.</span></p><p class="tr-sol"><span class="sr">Com a E&#8209;Company: </span>IA e automação no operacional.</p></li>
+  </ol>
+  <p class="tr-pe" data-reveal>Não sabe qual é o seu caso? <a href="diagnostico.html?origem=cenarios" data-consultor="cenarios">Conte para o Consultor E <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+</section>
+
+<!-- ================= MANIFESTO: as palavras acendem com a rolagem ================= -->
+<section class="manifesto" id="manifesto" aria-label="Quem é a E-Company">
+  <div class="mf-pino">
+    <svg class="mf-e" viewBox="-4 -4 168 186" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".7"><path d="M9 46Q3 46 3 40C3 23 20 5 44 5H151Q157 5 157 11C157 28 140 46 116 46Z"/><path d="M9 70H126Q132 70 132 76V102Q132 108 126 108H9Q3 108 3 102V76Q3 70 9 70Z"/><path d="M9 131H151Q157 131 157 137C157 154 140 172 116 172H9Q3 172 3 166V137Q3 131 9 131Z"/></g></svg>
+    <div class="wrap mf-in">
+      <p class="eyebrow">Sem rodeio</p>
+      <p class="mf-texto"><em>Não somos agência de marketing.</em> Cada estratégia que a gente aplica foi testada antes nas nossas empresas, com o nosso dinheiro. Você fala direto com os sócios. E se não for a hora de contratar, <em>a gente fala.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUEM LIDERA (a foto sai por cima do cartão) ================= -->
+<section class="wrap founder" id="sobre" data-reveal>
+  <div class="founder-bg" aria-hidden="true"></div>
+  <div class="portrait">
+    <svg class="outline-e" viewBox="-4 -4 168 186" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1"><path pathLength="1" d="M9 46Q3 46 3 40C3 23 20 5 44 5H151Q157 5 157 11C157 28 140 46 116 46Z"/><path pathLength="1" d="M9 70H126Q132 70 132 76V102Q132 108 126 108H9Q3 108 3 102V76Q3 70 9 70Z"/><path pathLength="1" d="M9 131H151Q157 131 157 137C157 154 140 172 116 172H9Q3 172 3 166V137Q3 131 9 131Z"/></g></svg>
+    <img class="photo" data-inteiro src="img/guilherme.webp" alt="Guilherme, fundador da E-Company, de braços cruzados" width="300" height="300" decoding="async">
+  </div>
+  <div class="founder-text">
+    <p class="eyebrow">Quem lidera</p>
+    <h2 class="display">Conheça<br><span class="accent">Guilherme.</span></h2>
+    <p>Fundador da E&#8209;Company. Testou cada estratégia nas próprias empresas, com o próprio dinheiro, antes de levar para os clientes.</p>
+  </div>
+  <blockquote class="founder-note">
+    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+    <p>A E&#8209;Company nasceu para levar estrutura, tecnologia e performance a e&#8209;commerces que querem <strong>crescer de verdade.</strong></p>
+  </blockquote>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section class="plans wrap" id="planos">
+  <div class="plans-head">
+    <div>
+      <p class="eyebrow" data-reveal>Nossos planos</p>
+      <h2 class="display" data-reveal="lines"><span class="ln"><span>Escolha o seu plano.</span></span></h2>
+      <p class="script" data-reveal>Tem um pra cada momento do seu e&#8209;commerce.</p>
+      <a class="plans-ajuda" href="diagnostico.html?origem=planos" data-consultor="planos" data-reveal>Não sabe qual? O Consultor E indica <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar planos" data-reveal>
+      <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="ecom" aria-pressed="false">Ecom</button>
+      <button type="button" data-filter="performance" aria-pressed="false">Performance</button>
+      <button type="button" data-filter="master" aria-pressed="false">AI Master</button>
+    </div>
+  </div>
+
+  <div class="plan-grid">
+    <article class="plan" data-plan="ecom" data-reveal>
+      <div class="plan-top">
+        <p class="plan-kicker">Plano</p>
+        <h3>Ecom</h3>
+        <p>Para tirar a loja do zero ou do marketplace: loja, anúncios e criativos juntos.</p>
+        <div class="plan-logo e-slot" data-e="plan"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="" width="214" height="222" loading="lazy"></div>
+      </div>
+      <p class="price"><small>R$</small><b>1.200</b><small>/mês</small></p>
+      <ul class="benefits">
+        <li><svg class="icon"><use href="#i-check"/></svg>Gestão de tráfego pago</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Criação de criativos estratégicos</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Análise de métricas e otimizações</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Criação de site ou loja virtual</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Análise da sua loja</li>
+      </ul>
+      <details>
+        <summary class="cta">Ver detalhes <svg class="icon"><use href="#i-down"/></svg></summary>
+        <div class="details-body">
+          <p>Base digital bem feita. Volume de criativos e canais combinados na primeira conversa. Verba de anúncio e ferramentas de terceiros: a combinar.</p>
+          <a class="cta cta-line" href="diagnostico.html?plano=ecom&amp;origem=plano-ecom" data-consultor="plano-ecom">Quero o plano Ecom <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
+    </article>
+
+    <article class="plan performance" data-plan="performance" data-reveal style="--d:110ms">
+      <div class="plan-top">
+        <p class="plan-kicker">Plano</p>
+        <h3>Performance</h3>
+        <p>Para quem já vende e quer escalar com mais canais e mais conversão.</p>
+        <div class="plan-logo e-slot" data-e="plan"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="" width="214" height="222" loading="lazy"></div>
+      </div>
+      <p class="price consult"><b>Valor sob consulta</b></p>
+      <ul class="benefits">
+        <li><svg class="icon"><use href="#i-check"/></svg>Tudo do plano Ecom</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Gestão de tráfego multicanal</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Estratégias de conversão (CRO)</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Automações e integrações</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Relatórios e acompanhamento</li>
+      </ul>
+      <details>
+        <summary class="cta">Ver detalhes <svg class="icon"><use href="#i-down"/></svg></summary>
+        <div class="details-body">
+          <p>Mais cliente, mais conversão e a gestão na mão. Canais e integrações conforme o momento da empresa.</p>
+          <a class="cta cta-line" href="diagnostico.html?plano=performance&amp;origem=plano-performance" data-consultor="plano-performance">Quero o plano Performance <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
+    </article>
+
+    <article class="plan master" data-plan="master" data-reveal style="--d:220ms">
+      <div class="plan-top">
+        <p class="plan-kicker">Plano personalizado</p>
+        <h3>AI Master</h3>
+        <p>Sob medida: IA, automações e integrações para o desafio da sua empresa.</p>
+        <div class="plan-logo e-slot" data-e="plan"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="" width="214" height="222" loading="lazy"></div>
+      </div>
+      <p class="price consult"><b>Proposta personalizada</b></p>
+      <ul class="benefits">
+        <li><svg class="icon"><use href="#i-check"/></svg>Estratégia personalizada</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Inteligência artificial e automação</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Ferramentas, CRM e integrações</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Análise avançada da operação</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Gestão integrada e acompanhamento</li>
+      </ul>
+      <details>
+        <summary class="cta">Ver detalhes <svg class="icon"><use href="#i-down"/></svg></summary>
+        <div class="details-body">
+          <p>Montado a partir do desafio da sua empresa: ferramentas, automações e estratégia, com proposta própria.</p>
+          <a class="cta cta-line" href="diagnostico.html?plano=master&amp;quero=ia&amp;origem=plano-ai-master" data-consultor="plano-master">Quero o AI Master <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
+    </article>
+
+    <!-- fichas: aparecem ao lado do plano escolhido (filtro ou "Ver detalhes") -->
+    <aside class="plan-ficha" data-ficha="ecom" hidden aria-label="Detalhes do plano Ecom">
+      <p class="fi-k">Plano Ecom, por dentro</p>
+      <p class="fi-t">Loja no ar, anúncio rodando e o número na mesa.</p>
+      <div class="fi-bloco">
+        <h4>Entra no plano</h4>
+        <ul class="fi-entra">
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Loja ou site.</b> Criada ou ajustada, com os produtos cadastrados e pronta para anunciar.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Tráfego pago.</b> Campanhas medidas em venda, não em clique.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Criativos.</b> Peças feitas para vender, não para enfeitar.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Métricas.</b> Quanto cada real investido trouxe de volta, com ajuste das campanhas.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Análise da loja.</b> O que trava a venda hoje e o que corrigir primeiro.</span></li>
+        </ul>
+      </div>
+      <div class="fi-bloco">
+        <h4>Como funciona</h4>
+        <ol class="fi-passos">
+          <li><b>01</b><span>Diagnóstico da loja e dos números</span></li>
+          <li><b>02</b><span>Plano pronto em até 14 dias</span></li>
+          <li><b>03</b><span>90 dias de acompanhamento de perto</span></li>
+        </ol>
+      </div>
+      <div class="fi-bloco">
+        <h4>Não entra</h4>
+        <ul class="fi-fora">
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>Vários canais ao mesmo tempo, CRO e automações: isso é o Performance.</span></li>
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>IA e sistemas sob medida: isso é o AI Master.</span></li>
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>Verba de anúncio e ferramentas de terceiros: combinadas à parte, na primeira conversa.</span></li>
+        </ul>
+      </div>
+      <div class="fi-acoes">
+        <a class="cta" href="diagnostico.html?plano=ecom&amp;origem=plano-ecom" data-consultor="plano-ecom">Quero o plano Ecom <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <button class="fi-todos" type="button" data-ver-todos>Ver os 3 planos</button>
+      </div>
+    </aside>
+
+    <aside class="plan-ficha" data-ficha="performance" hidden aria-label="Detalhes do plano Performance">
+      <p class="fi-k">Plano Performance, por dentro</p>
+      <p class="fi-t">A loja já vende. Agora, mais canais e mais conversão.</p>
+      <div class="fi-bloco">
+        <h4>Entra no plano</h4>
+        <ul class="fi-entra">
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Tudo do Ecom.</b> Loja, tráfego, criativos e métricas.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Tráfego multicanal.</b> Mais de um canal de anúncio trabalhando junto.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Conversão (CRO).</b> Ajustes na loja e na oferta para vender mais com a visita que já chega.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Automações e integrações.</b> Menos tarefa repetida feita na mão.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Relatórios e acompanhamento.</b> O número de cada canal e a decisão do mês.</span></li>
+        </ul>
+      </div>
+      <div class="fi-bloco">
+        <h4>Como funciona</h4>
+        <ol class="fi-passos">
+          <li><b>01</b><span>Diagnóstico da operação e dos canais</span></li>
+          <li><b>02</b><span>Plano pronto em até 14 dias</span></li>
+          <li><b>03</b><span>90 dias de acompanhamento de perto</span></li>
+        </ol>
+      </div>
+      <div class="fi-bloco">
+        <h4>Não entra</h4>
+        <ul class="fi-fora">
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>IA e sistemas sob medida para a operação inteira: isso é o AI Master.</span></li>
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>Preço de vitrine: o valor depende de canais e volume, por isso é sob consulta.</span></li>
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>Verba de anúncio e ferramentas de terceiros: combinadas à parte, na primeira conversa.</span></li>
+        </ul>
+      </div>
+      <div class="fi-acoes">
+        <a class="cta" href="diagnostico.html?plano=performance&amp;origem=plano-performance" data-consultor="plano-performance">Quero o plano Performance <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <button class="fi-todos" type="button" data-ver-todos>Ver os 3 planos</button>
+      </div>
+    </aside>
+
+    <aside class="plan-ficha" data-ficha="master" hidden aria-label="Detalhes do plano AI Master">
+      <p class="fi-k">Plano AI Master, por dentro</p>
+      <p class="fi-t">Feito a partir do desafio da sua empresa, não de um pacote.</p>
+      <div class="fi-bloco">
+        <h4>Entra no plano</h4>
+        <ul class="fi-entra">
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Estratégia personalizada.</b> Montada a partir do diagnóstico da sua operação.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>IA e automação.</b> Atendimento, pedidos e relatórios no automático.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Sistema próprio.</b> CRM, estoque e integrações feitos para o seu processo.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Análise avançada.</b> Custo, margem e caixa na mesa todo mês.</span></li>
+          <li><svg class="icon"><use href="#i-check"/></svg><span><b>Gestão integrada.</b> Acompanhamento com acesso direto aos sócios.</span></li>
+        </ul>
+      </div>
+      <div class="fi-bloco">
+        <h4>Como funciona</h4>
+        <ol class="fi-passos">
+          <li><b>01</b><span>Diagnóstico do desafio</span></li>
+          <li><b>02</b><span>Proposta própria, com escopo e prazo</span></li>
+          <li><b>03</b><span>Implantação e acompanhamento</span></li>
+        </ol>
+      </div>
+      <div class="fi-bloco">
+        <h4>Não entra</h4>
+        <ul class="fi-fora">
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>Pacote fechado: o escopo sai do diagnóstico da sua empresa.</span></li>
+          <li><svg class="icon"><use href="#i-menos"/></svg><span>Verba de anúncio e ferramentas de terceiros: combinadas à parte, na proposta.</span></li>
+        </ul>
+      </div>
+      <div class="fi-acoes">
+        <a class="cta" href="diagnostico.html?plano=master&amp;quero=ia&amp;origem=plano-ai-master" data-consultor="plano-master">Quero o AI Master <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <button class="fi-todos" type="button" data-ver-todos>Ver os 3 planos</button>
+      </div>
+    </aside>
+  </div>
+  <p class="plans-note">Escopo, canais e condições são confirmados na primeira conversa com a E&#8209;Company.</p>
+</section>
+
+<!-- ================= AVALIAÇÕES DO GOOGLE (dados em avaliacoes.js; sem dados reais, a seção não aparece) ================= -->
+<section class="avaliacoes" id="avaliacoes" aria-labelledby="av-t" hidden>
+  <div class="wrap av-grid">
+    <div class="av-head">
+      <p class="eyebrow" data-reveal>Avaliações</p>
+      <h2 class="display" id="av-t" data-reveal="lines"><span class="ln"><span>Não é a gente</span></span><span class="ln accent"><span>que diz.</span></span></h2>
+      <div class="av-google" data-reveal>
+        <svg class="av-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        <div class="av-placar">
+          <p><b class="av-nota"></b><span class="av-estrelas" aria-hidden="true"></span></p>
+          <small class="av-total">Avaliações no Google</small>
+        </div>
+      </div>
+      <div class="av-acoes" data-reveal>
+        <a class="cta cta-sm" data-av="perfil" href="#" target="_blank" rel="noopener">Ver no Google <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="av-link" data-av="avaliar" href="#" target="_blank" rel="noopener">Já é cliente? Deixe a sua avaliação</a>
+      </div>
+      <p class="av-aviso">Cartões de exemplo: aparecem só no seu computador até as avaliações reais entrarem em <code>avaliacoes.js</code>.</p>
+    </div>
+    <div class="av-rolo" data-reveal role="group" aria-label="Avaliações de clientes">
+      <ul class="av-col"></ul>
+      <ul class="av-col b"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÉTODO M.E.T.O ================= -->
+<section class="method" id="metodo">
+  <div class="wrap">
+    <div class="method-head">
+      <p class="eyebrow" data-reveal>Método exclusivo</p>
+      <h2 class="display" data-reveal="lines"><span class="ln"><span>O caminho até o</span></span><span class="ln accent"><span>crescimento.</span></span></h2>
+      <p class="method-sub" data-reveal>Plano pronto em até 14 dias. 90 dias de acompanhamento de perto.</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="track" aria-hidden="true"><i></i></div>
+      <ol class="steps">
+        <li class="step"><span class="letter" aria-hidden="true">M</span><h3>Mapeamento</h3><p>Produto, público e margem na mesa.</p></li>
+        <li class="step"><span class="letter" aria-hidden="true">E</span><h3>Estrutura</h3><p>Financeiro e gestão prontos para crescer.</p></li>
+        <li class="step"><span class="letter" aria-hidden="true">T</span><h3>Táticas</h3><p>Funis e campanhas que viram venda.</p></li>
+        <li class="step"><span class="letter" aria-hidden="true">O</span><h3>Operação</h3><p>Acompanhamento até virar rotina.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DÚVIDAS ================= -->
+<section class="faq wrap" id="duvidas" aria-labelledby="faq-t">
+  <div class="sec-head">
+    <p class="eyebrow" data-reveal>Dúvidas</p>
+    <h2 class="display" id="faq-t" data-reveal="lines"><span class="ln"><span>Pergunta direta,</span></span><span class="ln accent"><span>resposta direta.</span></span></h2>
+  </div>
+  <div class="faq-lista" data-reveal>
+    <details>
+      <summary>Vocês são uma agência de marketing?<svg class="icon"><use href="#i-down"/></svg></summary>
+      <p>Não. Cuidamos de marketing, loja, tecnologia e gestão, com um time e um plano só. A meta é lucro, não clique.</p>
+    </details>
+    <details>
+      <summary>Quanto custa?<svg class="icon"><use href="#i-down"/></svg></summary>
+      <p>O Ecom é R$ 1.200 por mês. Performance e AI Master dependem do tamanho da operação: o valor sai depois do diagnóstico, antes de qualquer compromisso.</p>
+    </details>
+    <details>
+      <summary>A verba dos anúncios entra no plano?<svg class="icon"><use href="#i-down"/></svg></summary>
+      <p>Não. A verba vai direto para as plataformas de anúncio, na conta da sua empresa. Quanto investir, a gente define junto.</p>
+    </details>
+    <details>
+      <summary>Em quanto tempo vejo resultado?<svg class="icon"><use href="#i-down"/></svg></summary>
+      <p>O plano fica pronto em até 14 dias. Depois são 90 dias de acompanhamento de perto.</p>
+    </details>
+    <details>
+      <summary>E se a E&#8209;Company não puder me ajudar?<svg class="icon"><use href="#i-down"/></svg></summary>
+      <p>A gente fala na primeira conversa. E você sai sabendo o que fazer.</p>
+    </details>
+    <details>
+      <summary>Já me queimei com agência. Por que seria diferente?<svg class="icon"><use href="#i-down"/></svg></summary>
+      <p>Você fala direto com os sócios e vê os números a cada 15 dias. Sem relatório bonito para disfarçar.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PRÓXIMO PASSO + FECHO (o E volta) ================= -->
+<section class="closing" id="contato">
+  <div class="closing-glow" aria-hidden="true"></div>
+  <div class="wrap closing-in">
+    <div class="closing-slot e-slot" data-e="fecho"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="" width="214" height="222" loading="lazy"></div>
+    <div class="closing-copy">
+      <p class="eyebrow" data-reveal>Próximo passo</p>
+      <h2 class="display" data-reveal="lines"><span class="ln"><span>Estratégia que</span></span><span class="ln accent"><span>sai do papel.</span></span></h2>
+      <p data-reveal>Dois minutos com o Consultor E e a conversa segue no WhatsApp, direto com o time.</p>
+      <div class="closing-actions" data-reveal>
+        <a class="cta" href="diagnostico.html?origem=fecho" data-consultor="especialista">Falar com um especialista <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="cta cta-ghost" href="#projetos" data-tela="projetos">Ver portfólio <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-marca">
+      <a class="brand" href="#inicio"><svg viewBox="0 0 160 178" aria-hidden="true"><use href="#emark"/></svg><span>E&#8209;COMPANY</span></a>
+      <p>Gestão para e&#8209;commerce: marketing, loja, tecnologia e IA.</p>
+    </div>
+    <nav class="foot-links" aria-label="Rodapé">
+      <a href="#plataforma">Plataforma</a><a href="#planos">Planos</a><a href="#projetos" data-tela="projetos">Projetos</a><a href="#metodo">Método</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="foot-contato">
+      <a class="insta" href="https://wa.me/5515996713345" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>(15) 99671-3345</a>
+      <a class="insta" href="https://instagram.com/ecompany_digital" target="_blank" rel="noopener"><svg class="icon"><use href="#i-insta"/></svg>@ecompany_digital</a>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <!-- [PENDENTE] razão social e CNPJ: entram aqui quando o cliente enviar -->
+    <p class="copy-foot">© <span id="ano">2026</span> E&#8209;Company. Todos os direitos reservados.</p>
+    <nav aria-label="Informações legais"><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><button type="button" data-ck-abrir>Preferências de cookies</button></nav>
+  </div>
+</footer>
+
+<canvas id="e3d" aria-hidden="true"></canvas>
+
+<!-- ================= TELA: CONSULTOR E (abre pelos botões [data-consultor]; telas.js + consultor.js) ================= -->
+<dialog class="tela tela-co" id="tela-consultor" aria-labelledby="co-titulo">
+  <div class="tela-luz" aria-hidden="true"></div>
+  <header class="tela-topo">
+    <span class="brand"><svg viewBox="0 0 160 178" aria-hidden="true"><use href="#emark"/></svg><span>E&#8209;COMPANY</span></span>
+    <button class="tela-fechar" type="button" data-fechar aria-label="Fechar o Consultor E"><svg class="icon"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="co-palco">
+    <aside class="co-ficha" aria-label="Resumo da conversa">
+      <p class="eyebrow">Consultor E</p>
+      <h2 class="display" id="co-titulo">Um minuto.<br><span class="accent">O plano certo.</span></h2>
+      <dl class="co-dl">
+        <div data-f="interesse"><dt>Interesse</dt><dd>—</dd></div>
+        <div data-f="situacao"><dt>Situação</dt><dd>—</dd></div>
+        <div data-f="canal"><dt>Onde vende</dt><dd>—</dd></div>
+        <div data-f="fat"><dt>Faturamento</dt><dd>—</dd></div>
+        <div data-f="verba"><dt>Verba de anúncio</dt><dd>—</dd></div>
+        <div data-f="plano"><dt>Indicação</dt><dd>—</dd></div>
+      </dl>
+      <p class="co-priv"><svg class="icon"><use href="#i-lock"/></svg>Nada fica salvo no site. A ficha só chega à E&#8209;Company se você enviar pelo WhatsApp.</p>
+    </aside>
+    <div class="co-chat">
+      <div class="co-topo">
+        <span class="co-av" aria-hidden="true"><svg viewBox="0 0 160 178"><use href="#emark"/></svg></span>
+        <div class="co-nome"><b>Consultor E</b><small><i></i>Assistente da E&#8209;Company</small></div>
+        <button class="co-reini" type="button" hidden>Recomeçar</button>
+      </div>
+      <div class="co-prog" aria-hidden="true"><i></i></div>
+      <div class="co-log" role="log" aria-live="polite" aria-label="Conversa com o Consultor E"></div>
+      <div class="co-resp"></div>
+    </div>
+  </div>
+  <div class="cortina" aria-hidden="true">
+    <i class="cortina-l"></i><i class="cortina-r"></i>
+    <div class="cortina-in"><svg viewBox="0 0 160 178"><use href="#emark"/></svg><p>Abrindo o seu WhatsApp</p><small>A ficha já vai na mensagem.</small></div>
+  </div>
+</dialog>
+
+<!-- ================= TELA: PROJETOS (abre pelos botões [data-tela="projetos"]) ================= -->
+<dialog class="tela tela-pf" id="tela-projetos" aria-labelledby="pf-t">
+  <div class="tela-luz" aria-hidden="true"></div>
+  <header class="tela-topo">
+    <span class="brand"><svg viewBox="0 0 160 178" aria-hidden="true"><use href="#emark"/></svg><span>E&#8209;COMPANY</span></span>
+    <button class="tela-fechar" type="button" data-fechar aria-label="Fechar os projetos"><svg class="icon"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="pf-rolo">
+    <div class="wrap pf-in">
+      <div class="pf-head">
+        <p class="eyebrow">Projetos</p>
+        <h2 class="display" id="pf-t">Já está no ar.<br><span class="accent">Pode clicar.</span></h2>
+        <nav class="pf-indice" aria-label="Partes do portfólio">
+          <button type="button" data-pf-ir="pf-c1"><span>01</span>Lojas e cardápios</button>
+          <button type="button" data-pf-ir="pf-c2"><span>02</span>Sites e plataformas</button>
+          <button type="button" data-pf-ir="pf-c3"><span>03</span>Gestão, sistemas e IA</button>
+        </nav>
+      </div>
+
+      <section class="pf-cap" aria-labelledby="pf-c1">
+        <header class="pf-cap-t"><span class="pf-cap-n" aria-hidden="true">01</span><h3 id="pf-c1">Lojas e cardápios</h3></header>
+        <ul class="pf-grid">
+          <li class="pf pf-destaque">
+            <div class="pf-duo">
+              <a class="pf-tela pan" href="https://trevor-store-flax.vercel.app/conheca.html" target="_blank" rel="noopener" aria-label="Abrir o site da Trevor Store">
+                <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Trevor Store · Conheça a Trevor</span></span>
+                <span class="pf-img"><img src="img/projetos/trevor.webp" alt="Site da Trevor Store: 'Seu estilo merece mais', com camisetas, polos e calças da loja" width="960" height="1667" loading="lazy"></span>
+              </a>
+              <a class="pf-cel" href="https://trevor-store-flax.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir a página de links da Trevor Store">
+                <img src="img/projetos/trevor-links.webp" alt="Página de links da Trevor Store no celular: comprar pelo WhatsApp, grupo de promoções, loja online e conheça a Trevor" width="520" height="1125" loading="lazy">
+              </a>
+            </div>
+            <div class="pf-info"><span class="pf-tag">Loja · Moda masculina</span><h3>Trevor Store</h3><p>Site da marca e página de links: comprar pelo WhatsApp, grupo de promoções e loja online, cada um a um toque.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela seq" href="diagnostico.html?quero=portfolio&amp;origem=projeto-ao-vivo" data-consultor="projeto-ao-vivo" data-rotulo="Ver ao vivo com um especialista" aria-label="Juli Modas: ver o projeto ao vivo com um especialista">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Juli Modas</span></span>
+              <span class="pf-img"><img src="img/projetos/juli-1.webp" alt="Site da Juli Modas: 'Moda que realça sua essência'" width="960" height="600" loading="lazy"><img src="img/projetos/juli-2.webp" alt="" width="960" height="600" loading="lazy"><img src="img/projetos/juli-3.webp" alt="" width="960" height="600" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Loja · Moda feminina</span><h3>Juli Modas</h3><p>Vitrine com vídeo, coleções por ocasião e pedido pelo WhatsApp.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela seq" href="diagnostico.html?quero=portfolio&amp;origem=projeto-ao-vivo" data-consultor="projeto-ao-vivo" data-rotulo="Ver ao vivo com um especialista" aria-label="Cardápio da hamburgueria: ver o projeto ao vivo com um especialista">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Cardápio online · Hamburgueria</span></span>
+              <span class="pf-img"><img src="img/projetos/burger-1.webp" alt="Cardápio online de hamburgueria: 'Bem-vindos', com pedido pelo WhatsApp" width="960" height="600" loading="lazy"><img src="img/projetos/burger-2.webp" alt="" width="960" height="600" loading="lazy"><img src="img/projetos/burger-3.webp" alt="" width="960" height="600" loading="lazy"><img src="img/projetos/burger-4.webp" alt="" width="960" height="600" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Cardápio online · Delivery</span><h3>Hamburgueria</h3><p>O lanche se monta com a rolagem e o pedido chega pronto no WhatsApp.</p></div>
+          </li>
+          <li class="pf pf-largo">
+            <a class="pf-tela seq" href="diagnostico.html?quero=portfolio&amp;origem=projeto-ao-vivo" data-consultor="projeto-ao-vivo" data-rotulo="Ver ao vivo com um especialista" aria-label="Loja Monver: ver o projeto ao vivo com um especialista">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Monver · Moda masculina</span></span>
+              <span class="pf-img"><img src="img/projetos/monver-1.webp" alt="Loja Monver: 'O essencial do homem moderno'" width="960" height="600" loading="lazy"><img src="img/projetos/monver-2.webp" alt="" width="960" height="600" loading="lazy"><img src="img/projetos/monver-3.webp" alt="" width="960" height="600" loading="lazy"><img src="img/projetos/monver-4.webp" alt="" width="960" height="600" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Loja · Moda masculina · projeto autoral</span><h3>Monver</h3><p>Loja masculina com abertura animada, coleções por estilo, produto em destaque e carrinho ligado à Shopify.</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="pf-cap" aria-labelledby="pf-c2">
+        <header class="pf-cap-t"><span class="pf-cap-n" aria-hidden="true">02</span><h3 id="pf-c2">Sites e plataformas</h3></header>
+        <ul class="pf-grid">
+          <li class="pf">
+            <a class="pf-tela pan" href="https://cfpconstrutora.com/" target="_blank" rel="noopener" aria-label="Abrir o site da CFP Construtora">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>CFP Construtora</span></span>
+              <span class="pf-img"><img src="img/projetos/cfp.webp" alt="Site da CFP Construtora: 'Construímos sonhos', com uma casa moderna ao entardecer" width="960" height="2220" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Site · Construtora</span><h3>CFP Construtora</h3><p>Serviços, obras entregues e contato direto pelo WhatsApp.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela pan" href="https://corretoratatiane.netlify.app/" target="_blank" rel="noopener" aria-label="Abrir o site da Tatiane Imóveis">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Tatiane Imóveis</span></span>
+              <span class="pf-img"><img src="img/projetos/tatiane.webp" alt="Site da Tatiane Imóveis: busca de imóveis e casas no Ninho Verde" width="960" height="2067" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Site · Corretora de imóveis</span><h3>Tatiane Imóveis</h3><p>Busca de imóveis, destaques e casas já vendidas, com atendimento direto.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela" href="https://ether-parfum.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Éther Nº 01">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Éther Nº 01</span></span>
+              <span class="pf-img"><img src="img/projetos/ether.webp" alt="Página inicial do Éther Nº 01: a palavra ÉTHER gigante com o frasco de perfume ao centro" width="960" height="600" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Experiência 3D</span><h3>Éther Nº 01</h3><p>Perfumaria em 3D: seis capítulos que se montam com a rolagem.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela pan" href="https://guigaldinopgb928-wq.github.io/site-paulo-ferrari-advocacia/" target="_blank" rel="noopener" aria-label="Abrir o site Paulo César Ferrari Advocacia">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Paulo César Ferrari Advocacia</span></span>
+              <span class="pf-img"><img src="img/projetos/ferrari.webp" alt="Site do escritório Paulo César Ferrari Advocacia, em preto e dourado" width="960" height="2000" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Cliente · Site</span><h3>Paulo César Ferrari Advocacia</h3><p>Site do escritório, com contato direto pelo WhatsApp.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela pan" href="https://comunidade-transbordo.vercel.app" target="_blank" rel="noopener" aria-label="Abrir o site da Comunidade Transbordo">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>Comunidade Transbordo</span></span>
+              <span class="pf-img"><img src="img/projetos/transbordo.webp" alt="Site da Comunidade Transbordo, em rosa, com a página do encontro" width="960" height="2000" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Cliente · Site e editor</span><h3>Comunidade Transbordo</h3><p>Site de eventos com editor visual próprio: o cliente muda tudo sozinho.</p></div>
+          </li>
+          <li class="pf">
+            <a class="pf-tela" href="https://tjspstudy.vercel.app/" target="_blank" rel="noopener" data-rotulo="Ver a entrada ↗" aria-label="Abrir a entrada da plataforma TJ-SP Study">
+              <span class="pf-barra" aria-hidden="true"><i></i><i></i><i></i><span>TJ‑SP Study</span></span>
+              <span class="pf-img"><img src="img/projetos/tjsp.webp" alt="Entrada da plataforma TJ-SP Study: 'Estude com evidência'" width="960" height="600" loading="lazy"></span>
+            </a>
+            <div class="pf-info"><span class="pf-tag">Plataforma com IA</span><h3>TJ‑SP Study</h3><p>Simulados, caderno de erros, flashcards e tutor de IA para o concurso do TJ‑SP.</p></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="pf-cap pf-sis" aria-labelledby="pf-c3">
+        <header class="pf-cap-t"><span class="pf-cap-n" aria-hidden="true">03</span><h3 id="pf-c3">Gestão, sistemas e IA</h3></header>
+        <div class="sis">
+          <div class="sis-txt">
+            <p class="sis-big">A gente também<br><span>escreve o sistema.</span></p>
+            <p>CRM dos e‑commerces que a gente gere, loja, estoque e automação. Sistema com dado de cliente não fica aberto ao público: a demonstração é ao vivo, com um especialista.</p>
+            <a class="cta cta-ghost" href="diagnostico.html?quero=portfolio&amp;origem=sistemas" data-consultor="sistemas">Quero ver uma demonstração <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ol class="sis-lista">
+            <li><span class="sv-n">01</span><div><b>CRM E&#8209;Company</b><p>Funil de vendas, clientes, portal do cliente e permissão por função. É onde a gente acompanha os e&#8209;commerces que gere.</p></div><span class="pf-tag">Sistema próprio</span></li>
+            <li><span class="sv-n">02</span><div><b>Monver, o sistema</b><p>E&#8209;commerce completo em PHP e MySQL: catálogo, carrinho, checkout com Mercado Pago e painel de administração.</p></div><span class="pf-tag">Loja · projeto autoral</span></li>
+            <li><span class="sv-n">03</span><div><b>Loja e estoque sob medida</b><p>Cadastro de produto, pedido e estoque rodando juntos, sem planilha.</p></div><span class="pf-tag">Sob medida</span></li>
+            <li><span class="sv-n">04</span><div><b>PropScale</b><p>IA para corretores: conteúdo, anúncios e análise de conversa. No navegador e em app para Android e iPhone.</p></div><span class="pf-tag">SaaS com IA</span></li>
+            <li><span class="sv-n">05</span><div><b>Agente de IA no WhatsApp</b><p>Atende, qualifica o contato e avisa o vendedor.</p></div><span class="pf-tag">IA</span></li>
+            <li><span class="sv-n">06</span><div><b>Prospecção B2B</b><p>Acha empresas por nicho e região e dá nota para cada contato, com a evidência.</p></div><span class="pf-tag">IA e dados</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="pf-cta">
+        <h3 class="display">Quer uma loja<br><span class="accent">nesse nível?</span></h3>
+        <p>Conte o que você vende. O Consultor E monta a sua ficha e um especialista continua com você no WhatsApp.</p>
+        <a class="cta" href="diagnostico.html?quero=portfolio&amp;origem=portfolio" data-consultor="portfolio">Falar com um especialista agora <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+
+<script src="consentimento.js" defer></script>
+<script src="app.js" defer></script>
+<script src="avaliacoes.js" defer></script>
+<script src="telas.js" defer></script>
+<script src="consultor.js" defer></script>
+<script type="module" src="e3d.js"></script>
+</body>
+</html>

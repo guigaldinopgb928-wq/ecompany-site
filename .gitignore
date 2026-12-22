@@ -1,0 +1,14 @@
+# Chaves e senhas (nunca versionar)
+.env
+.env.*
+
+# Dependências e saídas de teste
+node_modules/
+verificacao*/
+
+# Material de terceiros e versões antigas (ficam só na máquina)
+referencias/
+_antigos/
+
+# Vínculo local com a Vercel
+.vercel/
