@@ -371,3 +371,34 @@
   const ano = $("#ano");
   if (ano) ano.textContent = new Date().getFullYear();
 })();
+
+/* Tela infinita: no celular, a barra do navegador (theme-color) ganha a cor do que está no topo
+   da tela (o azul de cada mundo no topo, o creme das seções claras, o azul das telas e do rodapé),
+   então barra e página parecem uma superfície só. */
+(() => {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta || !document.elementsFromPoint) return;
+  const html = document.documentElement;
+  const HERO = { marketing: "#071c53", tech: "#0e1e33", gestao: "#0d183b" };
+  const vazio = (c) => !c || c === "transparent" || /^rgba\(.*,\s*0\)$/.test(c);
+  const cor = () => {
+    if (html.classList.contains("abrindo")) return "#030b24";
+    const tela = document.querySelector("dialog.tela[open]");
+    if (tela) return getComputedStyle(tela).backgroundColor;
+    const alvo = document.elementsFromPoint(6, 1).find((e) => !e.closest(".nav, .ck, #abertura"));
+    for (let e = alvo; e && e !== html; e = e.parentElement) {
+      if (e.classList.contains("hero")) return HERO[e.dataset.world] || "#081a43";
+      const c = getComputedStyle(e).backgroundColor;
+      if (!vazio(c)) return c;
+    }
+    return getComputedStyle(html).backgroundColor;
+  };
+  let atual = meta.content, pend = false;
+  const atualizar = () => { pend = false; const c = cor(); if (c && c !== atual) meta.content = atual = c; };
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(atualizar); } };
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  document.addEventListener("e:mundo", pedir);
+  setInterval(() => { if (!document.hidden) atualizar(); }, 700);
+  atualizar();
+})();

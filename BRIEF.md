@@ -65,8 +65,9 @@ enquanto uma tela está aberta.
 - **Projetos** (`#tela-projetos`, v4): índice com 3 capítulos. **01 Lojas e cardápios:** Trevor
   Store (destaque: site + celular com a página de links), Juli Modas e Nossa Hamburgueria
   (sem link público: quadros que se revezam e "Ver ao vivo com um especialista", que abre o
-  Consultor), Monver e Sushi Verse (sushi-verse-galdino.vercel.app, cardápio de restaurante
-  japonês, cartão largo invertido, link aberto). **02 Sites e plataformas:** CFP Construtora, Tatiane Imóveis, Éther Nº 01
+  Consultor), Monver, Vértice (streetwear, brisk-beryl-tybfm6x.tmp.now, endereço temporário),
+  Pizza Mania (pizza-mania-galdino.vercel.app) e Sip Club (sip-club-galdino.guigaldinopgb928.chatgpt.site)
+  lado a lado, e Sushi Verse (sushi-verse-galdino.vercel.app). Todos com link aberto e 4 quadros. **02 Sites e plataformas:** CFP Construtora, Tatiane Imóveis, Éther Nº 01
   (ether-parfum.vercel.app), Paulo César Ferrari Advocacia, Comunidade Transbordo, TJ‑SP Study.
   **03 Gestão, sistemas e IA:** painel "A gente também escreve o sistema" com CRM E‑Company,
   Monver, loja e estoque sob medida, PropScale, agente de IA no WhatsApp, prospecção B2B;
@@ -184,10 +185,18 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   no menu (antes, "Plataforma" pousava colado nele).
 - O Guilherme gostou da seção Clientes e pediu que ela fique publicada (está no ar desde a rodada 7).
 
+**Rodada 9 (22/12/2026, publicada): tela infinita e 3 projetos.**
+- Celular de ponta a ponta: `viewport-fit=cover` nas 4 páginas e fundo-base azul (`html { background: #040d27 }`),
+  então não sobra faixa clara nas bordas nem ao puxar além do topo/fim. Menu, aviso de cookies, telas do
+  Consultor e de Projetos e rodapé respeitam o entalhe e a barra de gestos (`env(safe-area-inset-*)`).
+- A barra do navegador (`theme-color`) acompanha a cor do que está no topo da tela (fim do `app.js`).
+- Portfólio, capítulo 01: Vértice (cartão largo), Pizza Mania e Sip Club (lado a lado), Sushi Verse
+  (cartão largo). Fotos tiradas dos próprios sites publicados, `img/projetos/{vertice,pizza,sip}-*.webp`.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 
-**Pendências com o cliente:** verificar o perfil no Google + mandar o link do perfil e o de
+**Pendências com o cliente:** link permanente da Vértice (o tmp.now é temporário) · verificar o perfil no Google + mandar o link do perfil e o de
 avaliação (e as avaliações reais, quando vierem) · foto do Guilherme em alta
 resolução, sem fundo · links públicos da Juli Modas e da Hamburgueria, se forem ao ar ·
 confirmar que Ferrari e Transbordo aceitam aparecer como clientes ·

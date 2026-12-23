@@ -1154,3 +1154,27 @@ html.tela-aberta { overflow: hidden; }
   .pf.pf-largo { display: block; }
   .pf.pf-largo .pf-info { padding: 18px 4px 0; }
 }
+
+/* v9: tela infinita no celular. O site desenha até as bordas do aparelho (viewport-fit=cover)
+   e o fundo-base é o azul do topo e do rodapé: puxando além do topo ou do fim, ou nas bordas
+   do aparelho, não aparece faixa clara. O que é fixo respeita o entalhe e a barra de gestos. */
+:root { --sa-t: env(safe-area-inset-top, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); --sa-x: max(var(--sa-l), var(--sa-r)); }
+html { background: #040d27; }
+.wrap { max-width: calc(100% - 24px - 2 * var(--sa-x)); }
+.nav { top: var(--sa-t); }
+.nav-in { max-width: calc(100% - 20px - 2 * var(--sa-x)); }
+.nav.hide { transform: translateY(calc(-110% - var(--sa-t))); }
+.ck { margin: 0 var(--sa-r) var(--sa-b) var(--sa-l); }
+.foot { padding-bottom: calc(44px + var(--sa-b)); }
+.tela { padding: var(--sa-t) var(--sa-r) 0 var(--sa-l); }
+.pf-rolo { top: calc(76px + var(--sa-t)); }
+.pf-rolo::after { content: ""; display: block; height: var(--sa-b); }
+@media (min-width: 901px) { .co-palco { padding-bottom: max(28px, var(--sa-b)); } }
+@media (max-width: 900px) {
+  .pf-rolo { top: calc(64px + var(--sa-t)); }
+  .co-palco { padding-bottom: max(10px, var(--sa-b)); }
+}
+@media (max-width: 760px) {
+  .co-palco { padding-bottom: 0; }
+  .co-chat { padding-bottom: var(--sa-b); }
+}
