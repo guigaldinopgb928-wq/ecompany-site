@@ -193,6 +193,16 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
 - Portfólio, capítulo 01: Vértice (cartão largo), Pizza Mania e Sip Club (lado a lado), Sushi Verse
   (cartão largo). Fotos tiradas dos próprios sites publicados, `img/projetos/{vertice,pizza,sip}-*.webp`.
 
+**Rodada 10 (22/12/2026, publicada): tela infinita no Safari do iPhone.** O Safari 26 ignora o `theme-color`.
+  Ele pinta as barras de cima e de baixo com a cor de um elemento fixo que encoste na borda (sonda a 4px da
+  borda, no meio; precisa ter 90% da largura e menos de 105% da altura da tela; transparente vira faixa
+  escura). Sem nada fixo na borda, o site aparece por baixo das barras. Mudanças: o canvas do E fica numa
+  moldura fixa de 112vh (`.e3d-moldura`, descartada por ser maior que a tela); o `.nav` começa na pílula
+  (`top` no lugar de `padding-top`); o manifesto preso fica com `z-index: -1` dentro de `.manifesto { isolation }`;
+  o fundo-base (`html`) acompanha o site (topo da página = cor do topo; depois, a cor de baixo da tela).
+  Teste: `safari-sonda.mjs` repete a regra do WebKit (antes: 27 faixas no celular; agora: nenhuma).
+  O Repositório `ecompany-site` está público por decisão do Guilherme (22/12/2026).
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

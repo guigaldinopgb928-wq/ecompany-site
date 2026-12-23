@@ -56,7 +56,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* ---------- canvas do E 3D ---------- */
-#e3d { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
+/* A moldura é 12% maior que a tela: ao escolher a cor das barras (iOS 26), o Safari descarta um fixo maior
+   que a tela, e a camada do E (transparente) deixa de pintar faixa preta em cima e embaixo. O canvas
+   continua exatamente do tamanho da tela. */
+.e3d-moldura { position: fixed; left: 0; top: -6vh; width: 100vw; height: 112vh; pointer-events: none; z-index: 30; }
+#e3d { position: absolute; left: 0; top: 6vh; width: 100vw; height: 100vh; pointer-events: none; }
 .e-slot { position: relative; display: grid; place-items: center; }
 .e-static { width: 100%; height: 100%; object-fit: contain; transition: opacity .4s; }
 .gl .e-static { opacity: 0; }
@@ -71,7 +75,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    e o 3D estão sempre no mesmo quadro (mesmo se o aparelho travar). */
 @property --ab-r { syntax: "<length>"; inherits: false; initial-value: -140px; }
 #abertura { display: none; }
-.abrindo #e3d { z-index: 90; }
+.abrindo .e3d-moldura { z-index: 90; }
 .abrindo #abertura {
   --abt: 0; --abs: -10;
   display: block; position: fixed; inset: 0; z-index: 80; overflow: hidden; cursor: pointer; color: #fff;
@@ -1161,9 +1165,13 @@ html.tela-aberta { overflow: hidden; }
 :root { --sa-t: env(safe-area-inset-top, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); --sa-x: max(var(--sa-l), var(--sa-r)); }
 html { background: #040d27; }
 .wrap { max-width: calc(100% - 24px - 2 * var(--sa-x)); }
-.nav { top: var(--sa-t); }
+.nav { top: calc(16px + var(--sa-t)); padding-top: 0; }
 .nav-in { max-width: calc(100% - 20px - 2 * var(--sa-x)); }
-.nav.hide { transform: translateY(calc(-110% - var(--sa-t))); }
+.nav.hide { transform: translateY(calc(-100% - 28px - var(--sa-t))); }
+/* Safari 26 procura um fixo a 4px da borda para pintar as barras: o menu começa na pílula (e não na borda)
+   e o manifesto preso fica atrás do conteúdo, então nada fixo encosta na borda e o site aparece por baixo. */
+.manifesto { isolation: isolate; }
+.mf-pino { z-index: -1; pointer-events: none; }
 .ck { margin: 0 var(--sa-r) var(--sa-b) var(--sa-l); }
 .foot { padding-bottom: calc(44px + var(--sa-b)); }
 .tela { padding: var(--sa-t) var(--sa-r) 0 var(--sa-l); }
@@ -1175,6 +1183,7 @@ html { background: #040d27; }
   .co-palco { padding-bottom: max(10px, var(--sa-b)); }
 }
 @media (max-width: 760px) {
+  .nav { top: calc(10px + var(--sa-t)); padding-top: 0; }
   .co-palco { padding-bottom: 0; }
   .co-chat { padding-bottom: var(--sa-b); }
 }

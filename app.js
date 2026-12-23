@@ -394,7 +394,25 @@
     return getComputedStyle(html).backgroundColor;
   };
   let atual = meta.content, pend = false;
-  const atualizar = () => { pend = false; const c = cor(); if (c && c !== atual) meta.content = atual = c; };
+  const corEm = (y) => {
+    const alvo = document.elementsFromPoint(6, y).find((e) => !e.closest(".nav, .ck, #abertura"));
+    for (let e = alvo; e && e !== html; e = e.parentElement) {
+      if (e.classList.contains("hero")) return HERO[e.dataset.world] || "#081a43";
+      const c = getComputedStyle(e).backgroundColor;
+      if (!vazio(c)) return c;
+    }
+    return null;
+  };
+  // fundo-base (o que aparece ao puxar além do topo ou do fim, e nas bordas de navegadores de apps):
+  // no começo da página, a cor do topo; depois, a cor de baixo da tela
+  let base = "";
+  const atualizar = () => {
+    pend = false;
+    const c = cor();
+    if (c && c !== atual) meta.content = atual = c;
+    const b = document.querySelector("dialog.tela[open]") || html.classList.contains("abrindo") ? c : (scrollY < 200 ? c : corEm(innerHeight - 3) || c);
+    if (b && b !== base) html.style.backgroundColor = base = b;
+  };
   const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(atualizar); } };
   addEventListener("scroll", pedir, { passive: true });
   addEventListener("resize", pedir);
