@@ -203,6 +203,17 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   Teste: `safari-sonda.mjs` repete a regra do WebKit (antes: 27 faixas no celular; agora: nenhuma).
   O Repositório `ecompany-site` está público por decisão do Guilherme (22/12/2026).
 
+**Rodada 11 (23/12/2026, publicada).** Faixa do relógio no Safari: sem fixo na borda, o Safari pinta a faixa
+  com a cor de fundo do documento (cor do body por cima da do html; imagem não conta). O creme do body virou
+  `linear-gradient`, e o html leva a cor do topo de cada página (no index, o app.js acompanha a rolagem).
+  Teste: `faixa-relogio.mjs`. Portfólio em 5 capítulos: 01 Marketing e resultado (Fernando/CFP: 3 projetos grandes
+  no 1º mês, 12 meses de campanha, a agência anterior não vendeu nenhum, faturamento NÃO pode; Tatiane: 2 projetos
+  de casa de R$ 550 mil cada no 2º mês, valores autorizados por ela; Trevor: Instagram + Meta Ads + relatório;
+  curso preparatório militar sem número), 02 Lojas e cardápios (+ Tizón), 03 Sites, 04 Sistemas (+ entrada de notas
+  para supermercados, repo ecompany-retail-automation; + Escudo Digital), 05 Gestão (relatório semanal da Trevor com
+  os números desfocados). A dúvida "vê os números a cada 15 dias" virou "recebe os números toda semana" (fala dele).
+  O Instagram da Tatiane no site dela (tatianesilvaimoveis) não abre mais: o case leva ao site.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

@@ -380,6 +380,7 @@
   if (!meta || !document.elementsFromPoint) return;
   const html = document.documentElement;
   const HERO = { marketing: "#071c53", tech: "#0e1e33", gestao: "#0d183b" };
+  const PAPEL = "#f5f4f0"; // o creme do body (pintado como imagem, por isso não aparece em backgroundColor)
   const vazio = (c) => !c || c === "transparent" || /^rgba\(.*,\s*0\)$/.test(c);
   const cor = () => {
     if (html.classList.contains("abrindo")) return "#030b24";
@@ -387,6 +388,7 @@
     if (tela) return getComputedStyle(tela).backgroundColor;
     const alvo = document.elementsFromPoint(6, 1).find((e) => !e.closest(".nav, .ck, #abertura"));
     for (let e = alvo; e && e !== html; e = e.parentElement) {
+      if (e === document.body) return PAPEL;
       if (e.classList.contains("hero")) return HERO[e.dataset.world] || "#081a43";
       const c = getComputedStyle(e).backgroundColor;
       if (!vazio(c)) return c;
@@ -397,6 +399,7 @@
   const corEm = (y) => {
     const alvo = document.elementsFromPoint(6, y).find((e) => !e.closest(".nav, .ck, #abertura"));
     for (let e = alvo; e && e !== html; e = e.parentElement) {
+      if (e === document.body) return PAPEL;
       if (e.classList.contains("hero")) return HERO[e.dataset.world] || "#081a43";
       const c = getComputedStyle(e).backgroundColor;
       if (!vazio(c)) return c;
@@ -410,7 +413,10 @@
     pend = false;
     const c = cor();
     if (c && c !== atual) meta.content = atual = c;
-    const b = document.querySelector("dialog.tela[open]") || html.classList.contains("abrindo") ? c : (scrollY < 200 ? c : corEm(innerHeight - 3) || c);
+    // a faixa do relógio usa esta cor: fica com a cor do topo da tela; só no fim da página (onde dá para
+    // puxar além do rodapé) passa à cor de baixo
+    const noFim = scrollY + innerHeight >= html.scrollHeight - 80;
+    const b = document.querySelector("dialog.tela[open]") || html.classList.contains("abrindo") || !noFim ? c : corEm(innerHeight - 3) || c;
     if (b && b !== base) html.style.backgroundColor = base = b;
   };
   const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(atualizar); } };

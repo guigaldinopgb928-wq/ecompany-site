@@ -1187,3 +1187,50 @@ html { background: #040d27; }
   .co-palco { padding-bottom: 0; }
   .co-chat { padding-bottom: var(--sa-b); }
 }
+
+/* v11: a faixa do relógio no Safari (iOS 26). Sem nada fixo na borda, o Safari pinta essa faixa com a cor de
+   fundo do documento, que é o creme do body por cima do html. O creme passa a ser imagem (o Safari não conta
+   imagem nessa cor) e o html leva a cor do topo de cada página: assim o site sobe até o relógio e a bateria. */
+body, body.pg-doc { background: linear-gradient(var(--paper), var(--paper)); }
+body.pg-form { background: linear-gradient(var(--navy-2), var(--navy-2)); }
+html:has(> body.pg-doc), html:has(> body.pg-form) { background: #081a43; }
+
+/* v11: capítulo de marketing. Cada case mostra o Instagram (ou o site) no celular e o resultado em número. */
+.mk-lead { max-width: 620px; margin: -12px 0 34px; font-size: 17px; line-height: 1.5; color: #b9c8e8; }
+.mk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.mk { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; align-items: center; padding: 28px; border-radius: 26px; background: linear-gradient(160deg, #0b1f4d, #071434 70%); box-shadow: inset 0 0 0 1px rgba(160, 196, 255, .14); }
+.mk::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(20, 87, 255, .26), transparent 70%); }
+.mk-cel { display: block; padding: 7px; border-radius: 30px; background: #050b1f; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9), inset 0 0 0 1.5px rgba(160, 196, 255, .3); transform: rotate(-2deg); transition: transform .6s var(--ease-out), box-shadow .5s; }
+.mk-cel img { display: block; width: 100%; height: auto; aspect-ratio: 520 / 1079; object-fit: cover; object-position: 50% 0; border-radius: 23px; }
+a.mk-cel:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 30px 60px -30px rgba(20, 87, 255, .7), inset 0 0 0 1.5px rgba(100, 167, 255, .8); }
+.mk-cel-txt { display: grid; place-content: center; aspect-ratio: 520 / 1079; text-align: center; background: radial-gradient(ellipse 90% 60% at 50% 30%, rgba(20, 87, 255, .4), transparent 70%), #050b1f; }
+.mk-cel-txt span { font-family: var(--f-display); font-weight: 900; font-style: italic; font-size: 30px; line-height: .98; letter-spacing: -.04em; color: #fff; }
+.mk-cel-txt small { display: block; margin-top: 12px; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--sky); }
+.mk-info h3 { margin: 8px 0 0; font-family: var(--f-display); font-weight: 900; font-style: italic; font-size: 26px; line-height: 1.05; letter-spacing: -.04em; }
+.mk-num { margin: 16px 0 14px; padding: 14px 0; border-block: 1px solid rgba(255, 255, 255, .12); }
+.mk-num b { display: block; font-family: var(--f-display); font-weight: 900; font-style: italic; font-size: clamp(40px, 4.2vw, 62px); line-height: .95; letter-spacing: -.05em; color: #fff; }
+.mk-num-txt b { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.02; }
+.mk-num span { display: block; margin-top: 8px; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #9ec5ff; }
+.mk-info > p:not(.mk-num) { font-size: 15px; line-height: 1.5; color: #b9c8e8; }
+.mk-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid rgba(255, 255, 255, .3); font-size: 14px; font-weight: 700; color: #fff; transition: border-color .3s, color .3s; }
+.mk-link .icon { width: 14px; height: 14px; }
+.mk-link:hover { color: var(--sky); border-color: var(--sky); }
+.pf-grid-sis { margin-bottom: 40px; }
+.tela-pf :is(.mk, .mk-lead) { transition: opacity .9s var(--ease-out), transform 1s var(--ease-out); }
+.tela-pf :is(.mk, .mk-lead):not(.visto) { opacity: 0; transform: translateY(46px); }
+.tela-pf .mk-grid > .mk:nth-child(even) { transition-delay: .12s; }
+@media (max-width: 1100px) { .mk-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .mk { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: start; padding: 20px 18px; border-radius: 22px; }
+  .mk-cel { padding: 4px; border-radius: 18px; }
+  .mk-cel img { border-radius: 14px; }
+  .mk-cel-txt span { font-size: 17px; }
+  .mk-cel-txt small { font-size: 7.5px; letter-spacing: .14em; }
+  .mk-info h3 { font-size: 21px; }
+  .mk-num { margin: 12px 0 10px; padding: 10px 0; }
+  .mk-num b { font-size: 34px; }
+  .mk-num-txt b { font-size: 22px; }
+  .mk-num span { font-size: 13px; }
+  .mk-info > p:not(.mk-num) { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .tela-pf :is(.mk, .mk-lead) { opacity: 1 !important; transform: none !important; transition: none; } }

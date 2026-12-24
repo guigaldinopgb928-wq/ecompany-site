@@ -30,6 +30,7 @@
     "topo-gestao": ["Gestão e controle da operação", "Vi que você quer a operação no controle: margem, estoque e caixa."],
     sistemas: ["Sistema próprio (CRM, loja, estoque)", "Vi que você quer ver os nossos sistemas. A demonstração é ao vivo, com um especialista."],
     "projeto-ao-vivo": ["Ver um projeto ao vivo", "Esse projeto não tem link aberto: o especialista mostra ao vivo, na conversa."],
+    relatorio: ["Relatório semanal e gestão", "Vi que você quer ver o nosso relatório. Os números de cada cliente são dele: o especialista mostra um exemplo ao vivo, na conversa."],
     solucoes: ["Plano para a loja", "Vi que você quer um plano para a sua loja."],
     "plano-ecom": ["Plano Ecom", "Vi que você se interessou pelo plano <b>Ecom</b>."],
     "plano-performance": ["Plano Performance", "Vi que você se interessou pelo plano <b>Performance</b>."],

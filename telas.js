@@ -148,7 +148,7 @@
     t.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && fino.matches && s.desligar());
   });
 
-  const revelar = pf.querySelectorAll(".pf, .pf-cap-t, .sis, .sis-lista li, .pf-cta");
+  const revelar = pf.querySelectorAll(".pf, .pf-cap-t, .sis, .sis-lista li, .pf-cta, .mk, .mk-lead");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entradas) => entradas.forEach((e) => {
       const el = e.target;
