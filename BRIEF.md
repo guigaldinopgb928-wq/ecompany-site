@@ -214,6 +214,13 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   os números desfocados). A dúvida "vê os números a cada 15 dias" virou "recebe os números toda semana" (fala dele).
   O Instagram da Tatiane no site dela (tatianesilvaimoveis) não abre mais: o case leva ao site.
 
+**Rodada 12 (24/12/2026).** Capítulo 05 do portfólio virou "Como a gente entrega": cartão largo do
+  **E‑Company 360** (painel de gestão com a marca da E‑Company, 34 telas, níveis por plano; demonstração aberta
+  com lojas e números fictícios em https://ecompany-360.vercel.app, código em
+  github.com/guigaldinopgb928-wq/ecompany-360; quadros `img/projetos/e360-1..4.webp`) e, invertido ao lado,
+  o relatório semanal da Trevor (desfocado). Capítulo 04: "dado de cliente real" não fica aberto ao público.
+  O 360 foi feito do zero, usando os 18 sistemas que ele mandou só como lista de funções.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

@@ -1154,6 +1154,7 @@ html.tela-aberta { overflow: hidden; }
 /* cartão largo invertido (texto à esquerda), para alternar com o de cima */
 .pf.pf-largo.pf-inv { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
 .pf.pf-largo.pf-inv .pf-tela { order: 2; }
+.pf-info .pf-links { display: flex; flex-wrap: wrap; gap: 6px 26px; }
 @media (max-width: 900px) {
   .pf.pf-largo { display: block; }
   .pf.pf-largo .pf-info { padding: 18px 4px 0; }
