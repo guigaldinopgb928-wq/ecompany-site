@@ -379,7 +379,8 @@
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta || !document.elementsFromPoint) return;
   const html = document.documentElement;
-  const HERO = { marketing: "#071c53", tech: "#0e1e33", gestao: "#0d183b" };
+  // no topo, a cor da beirada de cima de cada mundo (--topo no estilo.css)
+  const topoHero = (e) => getComputedStyle(e).getPropertyValue("--topo").trim() || "#081a43";
   const PAPEL = "#f5f4f0"; // o creme do body (pintado como imagem, por isso não aparece em backgroundColor)
   const vazio = (c) => !c || c === "transparent" || /^rgba\(.*,\s*0\)$/.test(c);
   const cor = () => {
@@ -389,7 +390,7 @@
     const alvo = document.elementsFromPoint(6, 1).find((e) => !e.closest(".nav, .ck, #abertura"));
     for (let e = alvo; e && e !== html; e = e.parentElement) {
       if (e === document.body) return PAPEL;
-      if (e.classList.contains("hero")) return HERO[e.dataset.world] || "#081a43";
+      if (e.classList.contains("hero")) return topoHero(e);
       const c = getComputedStyle(e).backgroundColor;
       if (!vazio(c)) return c;
     }
@@ -400,7 +401,7 @@
     const alvo = document.elementsFromPoint(6, y).find((e) => !e.closest(".nav, .ck, #abertura"));
     for (let e = alvo; e && e !== html; e = e.parentElement) {
       if (e === document.body) return PAPEL;
-      if (e.classList.contains("hero")) return HERO[e.dataset.world] || "#081a43";
+      if (e.classList.contains("hero")) return topoHero(e);
       const c = getComputedStyle(e).backgroundColor;
       if (!vazio(c)) return c;
     }
@@ -422,7 +423,8 @@
   const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(atualizar); } };
   addEventListener("scroll", pedir, { passive: true });
   addEventListener("resize", pedir);
-  document.addEventListener("e:mundo", pedir);
+  // a cor do mundo troca em 1 s: confere de novo quando a troca termina
+  document.addEventListener("e:mundo", () => { pedir(); setTimeout(pedir, 1100); });
   setInterval(() => { if (!document.hidden) atualizar(); }, 700);
   atualizar();
 })();

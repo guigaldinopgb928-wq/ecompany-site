@@ -221,6 +221,14 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   o relatório semanal da Trevor (desfocado). Capítulo 04: "dado de cliente real" não fica aberto ao público.
   O 360 foi feito do zero, usando os 18 sistemas que ele mandou só como lista de funções.
 
+**Rodada 13 (24/12/2026).** Abertura sem a barrinha de carregamento e sem "Toque/Clique para pular" (tocar,
+  clicar, rolar ou apertar uma tecla continua pulando; o feixe de luz horizontal continua). Faixa do relógio:
+  com a página no topo, o Safari sempre pinta uma faixa lisa de uma cor só (o site não passa por baixo dela).
+  Antes ela ficava diferente do topo do site (diferença 20 a 33 em RGB, porque o topo tem luz e vinheta).
+  Agora a beirada de cima do topo (`.hero::before`, cor `--topo` de cada mundo), da abertura e do diagnóstico
+  é lisa e se dissolve para baixo, e o `app.js` passa essa mesma cor ao fundo do documento: diferença 0.
+  Teste: `faixa-medir.mjs` (scratchpad). Rolando, o site passa por baixo das barras.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

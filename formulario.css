@@ -15,6 +15,7 @@
 /* ---------- palco ---------- */
 .fm { position: relative; flex: 1; isolation: isolate; padding: 112px 0 80px; overflow: clip; }
 .fm-bg { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(#081a43 0, rgba(8, 26, 67, .78) 44px, rgba(8, 26, 67, 0) 170px), /* beirada lisa: a faixa do relógio do Safari tem esta cor */
   radial-gradient(ellipse 55% 60% at 22% 30%, #1747c9 0%, rgba(20, 70, 210, .35) 38%, transparent 70%),
   radial-gradient(ellipse 60% 70% at 85% 90%, rgba(40, 90, 220, .28) 0%, transparent 65%),
   linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); }

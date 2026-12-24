@@ -5,6 +5,7 @@
 
 @property --world { syntax: "<color>"; inherits: true; initial-value: #082263; }
 @property --light { syntax: "<color>"; inherits: true; initial-value: #144ce0; }
+@property --topo { syntax: "<color>"; inherits: true; initial-value: #061c52; }
 
 :root {
   --navy: #081a43;
@@ -79,7 +80,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .abrindo #abertura {
   --abt: 0; --abs: -10;
   display: block; position: fixed; inset: 0; z-index: 80; overflow: hidden; cursor: pointer; color: #fff;
-  background: radial-gradient(ellipse 70% 62% at 50% 43%, #0c2a7a 0%, #051236 52%, #020817 100%);
+  /* a faixa do relógio do Safari é de uma cor só: a beirada de cima da abertura tem essa mesma cor e se dissolve para baixo */
+  background: linear-gradient(#030b24 0, rgba(3, 11, 36, .8) 46px, rgba(3, 11, 36, 0) 170px), radial-gradient(ellipse 70% 62% at 50% 43%, #0c2a7a 0%, #051236 52%, #020817 100%);
   -webkit-mask: radial-gradient(circle at 50% 43%, transparent var(--ab-r), #000 calc(var(--ab-r) + 110px));
   mask: radial-gradient(circle at 50% 43%, transparent var(--ab-r), #000 calc(var(--ab-r) + 110px));
   animation: ab-portal .8s cubic-bezier(.6, 0, .2, 1) both paused, ab-some .3s linear both paused;
@@ -90,10 +92,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 #abertura > * { position: absolute; margin: 0; pointer-events: none; }
 /* cada efeito ganha a própria camada e é desenhado UMA vez, logo que a tela aparece;
    depois só gira, cresce e some (sem redesenhar no meio da animação) */
-.ab-luz, .ab-vortice, .ab-linha, .ab-flash, .ab-anel, .ab-texto, .ab-marca, .ab-sub, .ab-barra i, .ab-pular { will-change: transform, opacity; }
+.ab-luz, .ab-vortice, .ab-linha, .ab-flash, .ab-anel, .ab-texto, .ab-marca, .ab-sub { will-change: transform, opacity; }
 /* enquanto o 3D carrega (a luz respirando) e no ensaio, cada efeito fica desenhado quase invisível (1%):
    a placa de vídeo já deixa tudo pronto e nada engasga na primeira vez que aparece */
-.abrindo:is(:not(.ab-on), .ab-ensaio) :is(.ab-vortice, .ab-linha, .ab-flash, .ab-anel, .ab-marca, .ab-sub, .ab-pular, .world-tabs, .hero-title, .hero-cta, .dots) { opacity: .01 !important; }
+.abrindo:is(:not(.ab-on), .ab-ensaio) :is(.ab-vortice, .ab-linha, .ab-flash, .ab-anel, .ab-marca, .ab-sub, .world-tabs, .hero-title, .hero-cta, .dots) { opacity: .01 !important; }
 .ab-luz, .ab-vortice, .ab-flash, .ab-anel { left: 50%; top: 43%; translate: -50% -50%; border-radius: 50%; }
 .ab-luz {
   width: min(115vw, 1150px); aspect-ratio: 1;
@@ -151,17 +153,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .ab-sub i { width: 4px; height: 4px; border-radius: 50%; background: var(--sky); }
 @keyframes ab-sub { from { opacity: 0; transform: translateY(10px); } }
-.ab-barra { width: 190px; height: 2px; margin-top: 8px; border-radius: 2px; background: rgba(255, 255, 255, .12); overflow: hidden; }
-.ab-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), #a8d4ff); transform-origin: left; animation: ab-barra 1.8s cubic-bezier(.4, .1, .2, 1) both paused; animation-delay: calc(.1s - var(--abt) * 1s); }
-@keyframes ab-barra { from { transform: scaleX(0); } }
-.ab-pular {
-  left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); text-align: center;
-  font-size: 10.5px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: rgba(200, 215, 245, .42);
-  animation: ab-sub .6s ease both paused; animation-delay: calc(.7s - var(--abt) * 1s);
-}
-.ab-toque, .ab-mouse { display: none; }
-@media (hover: hover) and (pointer: fine) { .ab-mouse { display: inline; } }
-@media not ((hover: hover) and (pointer: fine)) { .ab-toque { display: inline; } }
 /* o topo do site entra quando o portal abre */
 .abrindo:not(.ab-sai) :is(.world-tabs, .hero-title, .hero-cta, .dots, .arrow) { opacity: 0; }
 /* camadas próprias desde o começo: quando o portal abre, os textos do topo já estão desenhados */
@@ -242,14 +233,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- HERO ---------- */
 .hero {
   --px: 0; --py: 0; --sp: 0;
-  --world: #082263; --light: #144ce0;
+  --world: #082263; --light: #144ce0; --topo: #061c52;
   position: relative; isolation: isolate; overflow: clip; color: #fff;
   min-height: max(720px, 100svh);
   display: flex; flex-direction: column;
-  transition: --world 1s var(--ease), --light 1s var(--ease);
+  transition: --world 1s var(--ease), --light 1s var(--ease), --topo 1s var(--ease);
 }
-.hero[data-world="tech"] { --world: #071525; --light: #1b4277; }
-.hero[data-world="gestao"] { --world: #101b42; --light: #3a49a3; }
+.hero[data-world="tech"] { --world: #071525; --light: #1b4277; --topo: #061224; }
+.hero[data-world="gestao"] { --world: #101b42; --light: #3a49a3; --topo: #0d173a; }
+/* a faixa do relógio do Safari é de uma cor só (--topo, que o app.js passa ao fundo do documento):
+   a beirada de cima do topo tem essa cor lisa de ponta a ponta e se dissolve para baixo, sem emenda */
+.hero::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 190px; z-index: 0; pointer-events: none;
+  background: var(--topo);
+  -webkit-mask: linear-gradient(#000 0, rgba(0, 0, 0, .78) 26%, rgba(0, 0, 0, .36) 58%, transparent);
+  mask: linear-gradient(#000 0, rgba(0, 0, 0, .78) 26%, rgba(0, 0, 0, .36) 58%, transparent);
+}
 .hero-bg { position: absolute; inset: 0; z-index: -3; background: radial-gradient(ellipse 80% 70% at 50% 38%, var(--light) 0%, var(--world) 56%, #030b22 100%); }
 .hero::after { /* vinheta de cinema */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
