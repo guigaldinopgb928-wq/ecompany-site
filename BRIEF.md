@@ -236,6 +236,13 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   embaixo para o botão nunca cobrir os links. O clique vira `clique_whatsapp` no Google e `Contact` na Meta, só com permissão.
   Estreito de propósito: não vira faixa no Safari (conferido com a sonda).
 
+**Rodada 16 (27/12/2026).** O Consultor E passou a ouvir a pessoa, no roteiro do Guilherme: nome, @ pessoal, @ da empresa, ramo, como
+  podemos ajudar, faixa de faturamento, mês passado, gargalos, o que tira o sono e o papel na empresa. Agradece, dá os
+  parabéns e monta uma mensagem organizada para o WhatsApp (dá para ler antes de enviar). Saiu a indicação automática de plano: quem
+  indica é o especialista. Nada fica salvo no site. Seções novas: "Na prática" (Exploração, Lapidação, Escala, Extração e o
+  trabalho junto do comercial) e os três passos depois da conversa, no fecho. Corrigido: a cortina escondida deixava a
+  tela do Consultor rolar para o lado. Privacidade e termos atualizados.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

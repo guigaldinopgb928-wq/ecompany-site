@@ -1,13 +1,12 @@
 /* E-Company — Consultor E (tela #tela-consultor, aberta por telas.js).
-   Conversa curta que entende o momento da loja, indica o plano (ou diz com
-   franqueza que ainda não é a hora) e passa a pessoa para o WhatsApp da
-   E-Company com a ficha pronta.
+   Uma conversa que ouve a pessoa, na ordem que a E-Company definiu: nome, @ pessoal, @ da empresa,
+   ramo, como podemos ajudar, faixa de faturamento, mês passado, gargalos, o que tira o sono e
+   o papel na empresa. No fim, agradece e monta UMA mensagem organizada para o WhatsApp.
    - Começa sabendo de onde a pessoa veio (o botão que ela apertou).
-   - Roda inteiro no navegador: nada é enviado nem guardado. A ficha só sai
-     quando a pessoa toca em "Continuar no WhatsApp" e envia a mensagem lá.
-   - As regras ficam em recomendar() (simples e explicáveis; não é IA).
-   - Poucas saídas: a conversa só termina no WhatsApp (ou no X da tela).
-     No fim, uma cortina se fecha e o WhatsApp abre com a ficha. */
+   - Roda inteiro no navegador: nada é enviado nem guardado. A mensagem só sai quando a pessoa
+     toca em "Enviar pelo WhatsApp" e envia lá.
+   - As perguntas seguem um roteiro fixo (não é IA).
+   - No fim, uma cortina se fecha e o WhatsApp abre com a mensagem. */
 (() => {
   const tela = document.getElementById("tela-consultor");
   if (!tela) return;
@@ -35,91 +34,61 @@
     "plano-ecom": ["Plano Ecom", "Vi que você se interessou pelo plano <b>Ecom</b>."],
     "plano-performance": ["Plano Performance", "Vi que você se interessou pelo plano <b>Performance</b>."],
     "plano-master": ["Plano AI Master", "Vi que você se interessou pelo <b>AI Master</b>."],
-    planos: ["Descobrir o plano certo", "Vou te ajudar a achar o plano certo."],
-    cenarios: ["Descobrir o plano certo", "Vou te ajudar a achar o caminho certo."],
+    planos: ["Descobrir o plano certo", "Para indicar o plano certo, o especialista precisa entender a sua operação."],
+    cenarios: ["Descobrir o plano certo", "Para mostrar o caminho certo, preciso entender a sua operação."],
     especialista: ["Falar com um especialista", "Antes de te passar para um especialista, preciso entender a sua operação."],
     portfolio: ["Loja ou site como os do portfólio", "Vi que você olhou os nossos projetos."],
   };
 
-  /* ---------- textos ---------- */
-  const DORES = {
-    vendas: ["Não vendo o suficiente", "vender mais"],
-    marketplace: ["Dependo do marketplace", "depender menos do marketplace"],
-    loja: ["Não tenho loja ou ela não converte", "ter uma loja que vende"],
-    gestao: ["Não sei quanto sobra no fim do mês", "saber quanto sobra no fim do mês"],
-    manual: ["Muita coisa feita na mão", "tirar o trabalho manual da operação"],
-    escala: ["Quero escalar o que já funciona", "escalar o que já funciona"],
-  };
-  const CANAIS = { mkt: "Só em marketplace", loja: "Na minha loja virtual", ambos: "Loja própria e marketplace", nada: "Ainda não vendo online" };
-  const FATS = { 0: "Ainda não faturo", 10: "Até R$ 10 mil", 50: "R$ 10 mil a 50 mil", 100: "R$ 50 mil a 100 mil", 500: "R$ 100 mil a 500 mil", mais: "Acima de R$ 500 mil" };
-  const VERBAS = { sim: "Sim, já invisto", pouca: "Tenho, mas pouca", nao: "Ainda não" };
-  const PLANOS = {
-    ecom: { nome: "Ecom", preco: "R$ 1.200/mês" },
-    performance: { nome: "Performance", preco: "Valor sob consulta" },
-    master: { nome: "AI Master", preco: "Proposta personalizada" },
-  };
-  const PASSOS = 7; // situação, canal, faturamento, verba, indicação, nome, loja
+  /* ---------- opções ---------- */
+  const RAMOS = ["Moda e acessórios", "Beleza e saúde", "Alimentação", "Casa e decoração", "Eletrônicos", "Serviços"];
+  const FATS = ["Ainda não faturo", "Até R$ 10 mil", "R$ 10 mil a 15 mil", "R$ 15 mil a 20 mil", "R$ 20 mil a 30 mil", "R$ 30 mil a 50 mil", "R$ 50 mil a 100 mil", "R$ 100 mil a 500 mil", "Acima de R$ 500 mil"];
+  const GARGALOS = ["Vendo pouco", "Anúncio caro ou sem retorno", "Dependo do marketplace", "A loja não converte", "Atendimento demorado", "Estoque e entrega", "Não sei quanto sobra", "Equipe", "Tudo depende de mim"];
+  const TRAVAS = ["Dinheiro para começar", "Não sei por onde começar", "Escolher o produto", "Achar fornecedor", "Criar a loja", "Falta de tempo", "Medo de errar"];
+  const PAPEIS = ["Dono(a) ou sócio(a)", "CEO", "CFO", "Diretor(a)", "Gerente", "Outro"];
+  const PASSOS = 10;
 
-  // palavras do texto livre -> dor provável (ganha a que tiver mais pistas)
-  const PISTAS = {
-    manual: /atendiment|whats|respond|planilh|estoque|\berp\b|nota fiscal|manual|na m[aã]o|automa|rob[oô]|\bia\b|intelig[eê]ncia|processo|operac|sozinh/g,
-    marketplace: /marketplace|shopee|mercado ?livre|\bml\b|amazon|magalu|magazine|shein|comiss|taxa/g,
-    gestao: /lucro|margem|caixa|custo|sobra|financ|gest[aã]o|preju|precifica|dinheiro|n[uú]mero/g,
-    loja: /\bsite\b|loja virtual|loja pr[oó]pria|shopify|nuvemshop|tray|woocommerce|wordpress|convers|checkout|carrinho|n[aã]o tenho loja|criar (a|uma|minha) loja/g,
-    escala: /escal|crescer|dobrar|expandir|pr[oó]ximo n[ií]vel|mais canais|faturar mais/g,
-    vendas: /vend|cliente|tr[aá]fego|an[uú]nci|\bads\b|meta|facebook|instagram|google|tiktok|criativ|v[ií]deo|campanha|pedido/g,
-  };
-  function detectar(texto) {
-    const t = texto.toLowerCase();
-    let melhor = null, pontos = 0;
-    for (const [dor, re] of Object.entries(PISTAS)) {
-      const n = (t.match(re) || []).length;
-      if (n > pontos) { melhor = dor; pontos = n; }
-    }
-    return melhor;
+  /* ---------- arrumar o que a pessoa digita ---------- */
+  const NAO_TEM = /^(n[aã]o|sem|nenhum)\b/i;
+  // "instagram.com/loja", "loja" ou "@loja" -> "@loja"; se não parecer um @, devolve null
+  function arroba(v) {
+    const t = v.replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, "").replace(/^@\s*/, "").trim();
+    return /^[\w.]{1,30}$/.test(t) ? "@" + t.toLowerCase() : null;
   }
-
-  /* ---------- a regra ---------- */
-  function recomendar({ dor, canal, fat, verba }) {
-    const nivel = { 0: 0, 10: 1, 50: 2, 100: 3, 500: 4, mais: 5 }[fat];
-    // franqueza: sem faturamento e sem verba, um plano mensal não se paga
-    if ((nivel === 0 && verba !== "sim") || (nivel === 1 && verba === "nao")) return { tipo: "cedo", motivos: [] };
-    let tipo = "ecom";
-    if (nivel >= 5) tipo = "master";
-    else if (nivel === 4) tipo = dor === "manual" || dor === "gestao" ? "master" : "performance";
-    else if (nivel === 3) tipo = "performance";
-    else if (nivel === 2 && verba === "sim" && (dor === "escala" || dor === "manual" || canal === "ambos")) tipo = "performance";
-
-    const m = [];
-    if (canal === "mkt") m.push("Hoje você depende do marketplace: o primeiro ganho é um canal próprio, com margem sua.");
-    if (canal === "nada") m.push("Você está começando: loja, anúncio e criativo precisam nascer juntos.");
-    if (dor === "loja" && (canal === "loja" || canal === "ambos")) m.push("A loja já existe: o trabalho é fazer ela converter.");
-    if (dor === "vendas") m.push("Vender mais começa por oferta e criativo certos, antes de aumentar a verba.");
-    if (dor === "gestao") m.push("Antes de investir mais, fica claro quanto sobra em cada venda.");
-    if (dor === "manual") m.push(tipo === "ecom" ? "Automação entra quando a venda estiver rodando: primeiro a base." : "IA e automação entram para tirar o operacional da sua mão.");
-    if (dor === "escala") m.push("O que já funciona vai para mais canais, com a conversão acompanhada de perto.");
-    if (dor === "marketplace" && canal !== "mkt") m.push("A loja própria passa a puxar mais venda, e o marketplace pesa menos.");
-    if (tipo === "master") m.push("Uma operação desse tamanho pede uma solução montada para ela, não um pacote.");
-    else if (nivel >= 3) m.push("Com esse faturamento, o que destrava o crescimento é canal e conversão, não só anúncio.");
-    if (verba === "pouca") m.push("Com verba curta, o foco é acertar criativo e oferta antes de aumentar o investimento.");
-    if (verba === "nao") m.push("A verba de anúncio a gente define junto, para o plano se pagar.");
-    return { tipo, motivos: [...new Set(m)].slice(0, 3) };
+  // "18500" ou "18.500,00" -> "R$ 18.500"; "18 mil" fica como a pessoa escreveu
+  function dinheiro(v) {
+    const t = v.replace(/^r\$/i, "").replace(/\s/g, "");
+    if (!/^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?$/.test(t)) return v;
+    const n = Number(t.replace(/\./g, "").replace(",", "."));
+    return n < 1000 ? v : "R$ " + n.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
   }
+  // "mariana de souza" -> "Mariana de Souza"; quem já usou maiúscula fica como escreveu
+  const nomeProprio = (v) => (v !== v.toLowerCase() ? v : v.replace(/(^|\s)(?!(?:d[aeo]s?|e)\s)\S/g, (c) => c.toUpperCase()));
+  const primeiro = (nome) => nome.split(" ")[0];
 
   /* ---------- a mensagem que vai para o WhatsApp ---------- */
-  const interesse = () => (CONTEXTOS[r.ctx] || ["Conversa pelo site"])[0];
+  const interesse = () => (CONTEXTOS[r.ctx] || [""])[0];
   function mensagem() {
-    const l = ["Olá, E-Company! Vim pelo site e conversei com o Consultor E."];
-    if (r.nome) l.push(`*Nome:* ${r.nome}`);
-    if (r.loja) l.push(`*Loja:* ${r.loja}`);
-    l.push(`*Interesse:* ${interesse()}`);
-    if (r.texto) l.push(`*Situação:* ${r.texto}`);
-    else if (r.dor) l.push(`*Situação:* ${DORES[r.dor][0]}`);
-    if (r.canal) l.push(`*Onde vendo:* ${CANAIS[r.canal]}`);
-    if (r.fat) l.push(`*Faturamento mensal:* ${FATS[r.fat]}`);
-    if (r.verba) l.push(`*Verba de anúncio:* ${VERBAS[r.verba]}`);
-    if (r.tipo) l.push(`*Indicação do Consultor:* ${r.tipo === "cedo" ? "ainda não é a hora; quero uma orientação" : "plano " + PLANOS[r.tipo].nome}`);
-    return l.join("\n");
+    const bloco = (titulo, linhas) => { const l = linhas.filter(Boolean); return l.length ? `*${titulo}*\n${l.join("\n")}` : ""; };
+    return [
+      "Olá, E-Company! Conversei com o Consultor E no site e quero falar com vocês.",
+      bloco("QUEM SOU", [
+        `Nome: ${r.nome}`,
+        r.papel && `Papel na empresa: ${r.papel}`,
+        r.igPessoal && `Instagram pessoal: ${r.igPessoal}`,
+      ]),
+      bloco("A EMPRESA", [
+        r.empresa && `Nome: ${r.empresa}`,
+        r.igEmpresa && `Instagram: ${r.igEmpresa}`,
+        r.ramo && `Ramo: ${r.ramo}`,
+      ]),
+      bloco("FATURAMENTO", [r.fat && `Média por mês: ${r.fat}`, r.mesPassado && `Mês passado: ${r.mesPassado}`]),
+      bloco("COMO A E-COMPANY PODE ME AJUDAR", [r.ajuda]),
+      bloco(r.semEmpresa ? "O QUE ME TRAVA PARA COMEÇAR" : "MAIORES GARGALOS HOJE", [r.gargalos]),
+      bloco("O QUE MAIS ME PREOCUPA", [r.preocupa]),
+      interesse() && `_Cheguei por: ${interesse()}_`,
+      "Fico no aguardo do contato de vocês.",
+    ].filter(Boolean).join("\n\n");
   }
   const linkWhats = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
@@ -135,10 +104,7 @@
       linha.classList.add("pisca");
     }
   }
-  function progresso() {
-    const n = ["dor", "canal", "fat", "verba", "tipo", "nome", "loja"].filter((k) => r[k] !== undefined).length;
-    prog.style.setProperty("--p", (n / PASSOS).toFixed(3));
-  }
+  const passo = (n) => prog.style.setProperty("--p", (n / PASSOS).toFixed(3));
 
   /* ---------- a conversa ---------- */
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -171,47 +137,80 @@
   }
   const seguro = (fn) => (...a) => Promise.resolve(fn(...a)).catch((e) => { if (e !== CANCELADO) throw e; });
   const focar = (el) => { if (el && !toque.matches) el.focus({ preventScroll: true }); };
-
-  function chips(opcoes, escolher, leve = []) {
+  function botao(texto, classe, ao) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = classe;
+    b.textContent = texto;
+    b.addEventListener("click", ao);
+    return b;
+  }
+  // cada pergunta espera a resposta; se a conversa recomeçar, a pergunta antiga não responde mais
+  const esperarResposta = (montar) => new Promise((ok) => {
     const minha = rodada;
-    const botoes = opcoes.map(([k, rotulo], i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "co-chip" + (leve.includes(k) ? " leve" : "");
+    montar((valor, dito) => {
+      if (minha !== rodada) return;
+      resp.replaceChildren();
+      msg("eu", dito);
+      ok(valor);
+    });
+    rolar(); // a área de respostas cresce: a última mensagem continua à vista
+  });
+
+  // uma escolha
+  const chips = (opcoes) => esperarResposta((pronto) => {
+    const bs = opcoes.map((o, i) => {
+      const b = botao(o, "co-chip", () => pronto(o, o));
       b.style.setProperty("--i", i);
-      b.textContent = rotulo;
-      b.addEventListener("click", () => {
-        if (minha !== rodada) return;
-        resp.replaceChildren();
-        msg("eu", rotulo);
-        seguro(escolher)(k);
-      });
       return b;
     });
-    resp.replaceChildren(...botoes);
-    rolar(); // a área de respostas cresce: a última mensagem continua à vista
-    focar(botoes[0]);
-  }
+    resp.replaceChildren(...bs);
+    focar(bs[0]);
+  });
 
-  // campo de texto: "longo" (a situação) ou curto (nome, loja), com atalhos opcionais
-  function campo({ id, rotulo, dica, max = 280, longo = true, atalhos = [] }, aoEnviar) {
-    const minha = rodada;
+  // várias escolhas
+  const lista = (opcoes) => esperarResposta((pronto) => {
+    const bs = opcoes.map((o, i) => {
+      const b = botao(o, "co-chip", () => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+        seguir.disabled = !marcados().length;
+      });
+      b.setAttribute("aria-pressed", "false");
+      b.style.setProperty("--i", i);
+      return b;
+    });
+    const marcados = () => bs.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
+    const seguir = botao("Continuar", "co-seguir", () => pronto(marcados().join("; "), marcados().join(", ")));
+    seguir.disabled = true;
+    resp.replaceChildren(...bs, seguir);
+    focar(bs[0]);
+  });
+
+  // resposta escrita: "longo" (relato) ou curta; "atalhos" são respostas prontas; "pular" devolve null
+  const escrever = ({ rotulo, dica, max = 80, longo = false, atalhos = [], pular = [], completar = "off" }) => esperarResposta((pronto) => {
     const f = document.createElement("form");
-    f.className = "co-campo";
-    f.innerHTML =
-      `<label class="sr" for="${id}">${rotulo}</label>` +
-      (longo
-        ? `<textarea id="${id}" rows="1" maxlength="${max}" placeholder="${dica}"></textarea>`
-        : `<input id="${id}" type="text" maxlength="${max}" autocomplete="off" placeholder="${dica}">`) +
-      '<button class="co-enviar" type="submit" aria-label="Enviar"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>';
-    const t = f.querySelector(longo ? "textarea" : "input");
+    f.className = "co-campo" + (longo ? " longo" : "");
+    const t = document.createElement(longo ? "textarea" : "input");
+    if (longo) t.rows = 2;
+    else t.type = "text";
+    t.maxLength = max;
+    t.placeholder = dica;
+    t.autocomplete = completar;
+    t.setAttribute("aria-label", rotulo);
+    const env = document.createElement("button");
+    env.type = "submit";
+    env.className = "co-enviar";
+    env.setAttribute("aria-label", "Enviar");
+    env.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>';
+    f.append(t, env);
     if (longo) {
       t.addEventListener("input", () => {
         t.style.height = "auto";
-        t.style.height = Math.min(t.scrollHeight + 2, 120) + "px";
+        t.style.height = Math.min(t.scrollHeight + 2, 168) + "px";
       });
+      // no computador, Enter envia; no celular, Enter pula linha (como no WhatsApp)
       t.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
+        if (e.key === "Enter" && !e.shiftKey && !toque.matches && !e.isComposing) {
           e.preventDefault();
           f.requestSubmit();
         }
@@ -219,29 +218,25 @@
     }
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (minha !== rodada) return;
-      const v = t.value.trim().replace(/\s+/g, " ");
+      const v = t.value.trim().replace(/[^\S\n]+/g, " ").replace(/\n{2,}/g, "\n");
       if (!v) return t.focus();
-      resp.replaceChildren();
-      msg("eu", v);
-      seguro(aoEnviar)(v);
+      pronto(v, v);
     });
-    const extras = atalhos.map(([k, txt]) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "co-chip leve";
-      b.textContent = txt;
-      b.addEventListener("click", () => {
-        if (minha !== rodada) return;
-        resp.replaceChildren();
-        msg("eu", txt);
-        seguro(aoEnviar)(null, k);
-      });
-      return b;
-    });
+    const extras = [...atalhos.map((a) => botao(a, "co-chip", () => pronto(a, a))), ...pular.map((p) => botao(p, "co-chip leve", () => pronto(null, p)))];
     resp.replaceChildren(f, ...extras);
-    rolar();
     focar(t);
+  });
+
+  // pede o @; se vier algo que não parece um @, confere uma vez e aceita o que a pessoa disser
+  async function pedirArroba(rotulo, semConta) {
+    const op = { rotulo, dica: "@usuario", max: 90, pular: [semConta] };
+    let v = await escrever(op);
+    if (v === null || NAO_TEM.test(v)) return null;
+    if (arroba(v)) return arroba(v);
+    await bot("Esse @ não parece completo. Confere para mim? É o nome de usuário, sem espaço.", 600);
+    v = await escrever(op);
+    if (v === null || NAO_TEM.test(v)) return null;
+    return arroba(v) || v;
   }
 
   async function iniciar(ctx) {
@@ -251,179 +246,109 @@
     resp.replaceChildren();
     reini.hidden = true;
     tela.querySelectorAll("[data-f]").forEach((l) => ficha(l.dataset.f, ""));
-    ficha("interesse", CONTEXTOS[ctx] ? interesse() : "");
-    progresso();
+    passo(0);
     tela.classList.remove("fechando");
     await espera(380); // a tela termina de abrir
+
     await bot("Oi! Eu sou o Consultor E, o assistente da E&#8209;Company.", 450);
     if (CONTEXTOS[ctx]) await bot(CONTEXTOS[ctx][1], 650);
-    await bot("Me conta: hoje você tem loja? <b>Como a E&#8209;Company pode ajudar o seu negócio?</b>", 800);
-    perguntaAberta();
-  }
+    await bot("São umas dez perguntas curtas. Para começar: <b>qual é o seu nome?</b>", 750);
+    r.nome = nomeProprio(await escrever({ rotulo: "Seu nome", dica: "Seu nome", max: 60, completar: "name" }));
+    ficha("nome", r.nome);
+    passo(1);
 
-  function perguntaAberta() {
-    const curto = matchMedia("(max-width: 600px)").matches;
-    campo({ id: "co-txt", rotulo: "Como a E-Company pode ajudar o seu negócio?", dica: curto ? "Conte em uma frase" : "Ex.: vendo só na Shopee e a taxa come a minha margem", atalhos: [["lista", "Prefiro escolher numa lista"]] }, (t, k) => {
-      if (k === "lista") return perguntaDor("Sem problema. Qual destes chega mais perto?");
-      r.texto = t;
-      return analisarTexto(t);
-    });
-  }
+    await bot(`Prazer, ${esc(primeiro(r.nome))}. <b>Qual é o seu Instagram?</b> O pessoal, para a gente saber com quem está falando.`, 750);
+    r.igPessoal = await pedirArroba("Seu Instagram pessoal", "Não uso Instagram");
+    passo(2);
 
-  async function analisarTexto(t) {
-    const dor = detectar(t);
-    if (!dor) return perguntaDor("Não peguei bem. Qual destes chega mais perto?");
-    await bot(`Entendi. O ponto principal é <b>${DORES[dor][1]}</b>. É isso?`, 900);
-    chips([["sim", "Isso mesmo"], ["nao", "Não, é outra coisa"]], (k) => {
-      if (k === "sim") return guardarDor(dor);
-      return perguntaDor("Certo. Qual destes chega mais perto?");
-    });
-  }
-
-  async function perguntaDor(frase) {
-    await bot(frase, 600);
-    chips(Object.entries(DORES).map(([k, v]) => [k, v[0]]), (k) => guardarDor(k));
-  }
-
-  function guardarDor(dor) {
-    r.dor = dor;
-    ficha("situacao", DORES[dor][0]);
-    progresso();
-    return perguntaCanal();
-  }
-
-  async function perguntaCanal() {
-    await bot("Onde você vende hoje?", 650);
-    chips(Object.entries(CANAIS), (k) => {
-      r.canal = k;
-      ficha("canal", CANAIS[k]);
-      progresso();
-      return perguntaFat();
-    });
-  }
-
-  async function perguntaFat() {
-    await bot("E quanto a operação fatura por mês, mais ou menos?", 650);
-    chips(Object.entries(FATS), (k) => {
-      r.fat = k;
-      ficha("fat", FATS[k]);
-      progresso();
-      return perguntaVerba();
-    });
-  }
-
-  async function perguntaVerba() {
-    await bot("Última: você tem verba para anúncio todo mês?", 650);
-    chips(Object.entries(VERBAS), (k) => {
-      r.verba = k;
-      ficha("verba", VERBAS[k]);
-      progresso();
-      return resultado();
-    });
-  }
-
-  const SETA = '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
-  const CHECK = '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';
-
-  async function resultado() {
-    const { tipo, motivos } = recomendar(r);
-    r.tipo = tipo;
-    progresso();
-    window.ecMedir?.("consultor_resultado", { plano: tipo, dor: r.dor, canal: r.canal, origem: r.ctx });
-    if (tipo === "cedo") {
-      ficha("plano", "Ainda não é a hora");
-      await bot("Vou ser direto com você.", 900);
-      await bot(
-        `<div class="co-res nao-e-hora">
-          <small>Recomendação honesta</small>
-          <h4>Ainda não é a hora.</h4>
-          <p class="co-preco">Hoje, um plano mensal dificilmente se pagaria. Antes de contratar:</p>
-          <ul>
-            <li>${CHECK}Valide o produto com venda real, mesmo que pequena.</li>
-            <li>${CHECK}Separe uma verba fixa para anúncio todo mês.</li>
-            <li>${CHECK}Quando a loja estiver rodando, refaça este teste.</li>
-          </ul>
-        </div>`,
-        500
-      );
-      await bot("Se quiser, um especialista te orienta mesmo assim pelo WhatsApp.", 700);
-      chips([["sim", "Quero uma orientação"], ["nao", "Agora não"]], async (k) => {
-        if (k === "sim") return perguntaNome();
-        await bot("Tudo bem. Quando a loja estiver rodando, refaça este teste: a resposta muda.", 600);
-        fim(["whats", "Mudei de ideia: quero a orientação"]);
-      });
-    } else {
-      const p = PLANOS[tipo];
-      ficha("plano", "Plano " + p.nome);
-      await bot("Pronto. Pelo que você me contou, este é o plano que faz sentido agora:", 1000);
-      await bot(
-        `<div class="co-res">
-          <small>Para o momento da sua loja</small>
-          <h4>Plano ${p.nome}</h4>
-          <p class="co-preco">${p.preco}</p>
-          <ul>${motivos.map((t) => `<li>${CHECK}${t}</li>`).join("")}</ul>
-        </div>`,
-        500
-      );
-      await bot("Quer que um especialista continue com você no WhatsApp? Ele já recebe esta ficha.", 800);
-      chips([["sim", "Quero, vamos lá"], ["nao", "Agora não"]], async (k) => {
-        if (k === "sim") return perguntaNome();
-        await bot("Tudo bem. A ficha fica aqui enquanto esta página estiver aberta.", 600);
-        fim(["whats", "Mudei de ideia: quero falar"]);
-      });
+    await bot("<b>E o Instagram da empresa?</b>", 600);
+    r.igEmpresa = await pedirArroba("Instagram da empresa", "A empresa não tem Instagram");
+    if (!r.igEmpresa) {
+      await bot("Sem problema. <b>Qual é o nome da empresa?</b>", 600);
+      r.empresa = await escrever({ rotulo: "Nome da empresa", dica: "Nome da empresa", completar: "organization", pular: ["Ainda não abri a empresa"] });
+      r.semEmpresa = r.empresa === null;
     }
-  }
+    ficha("empresa", r.igEmpresa || r.empresa || "Ainda vai abrir");
+    passo(3);
 
-  async function perguntaNome() {
-    await bot("Para o especialista já chegar sabendo do seu caso: <b>qual é o seu nome?</b>", 700);
-    campo({ id: "co-nome", rotulo: "Seu nome", dica: "Seu nome", max: 60, longo: false }, (nome) => {
-      r.nome = nome;
-      progresso();
-      return perguntaLoja();
-    });
-  }
+    await bot(r.semEmpresa ? "Entendi, você está no começo. <b>Em qual ramo você quer entrar?</b>" : "<b>Qual é o ramo da empresa?</b>", 650);
+    r.ramo = await escrever({ rotulo: "Ramo da empresa", dica: "Escreva ou escolha abaixo", atalhos: RAMOS });
+    ficha("ramo", r.ramo);
+    passo(4);
 
-  async function perguntaLoja() {
-    await bot(`Prazer, ${esc(r.nome.split(" ")[0])}. E a sua loja: <b>nome ou @ do Instagram?</b>`, 700);
-    campo({ id: "co-loja", rotulo: "Nome da loja ou @ do Instagram", dica: "Ex.: Loja Aurora ou @lojaaurora", max: 80, longo: false, atalhos: [["sem", "Ainda não tenho loja"]] }, (loja, k) => {
-      r.loja = k === "sem" ? "ainda não tenho loja" : loja;
-      progresso();
-      return enviar();
-    });
-  }
+    await bot("Certo. <b>Como você acha que a E&#8209;Company pode te ajudar?</b>", 700);
+    r.ajuda = await escrever({ rotulo: "Como a E-Company pode ajudar", dica: "Conte com as suas palavras", max: 500, longo: true });
+    ficha("ajuda", r.ajuda);
+    passo(5);
 
-  async function enviar() {
-    await bot("Pronto. A sua ficha está montada:", 700);
+    if (r.semEmpresa) {
+      r.fat = FATS[0];
+    } else {
+      await bot("Agora os números, para a conversa já começar no tamanho certo. <b>Quanto a empresa fatura por mês, mais ou menos?</b>", 850);
+      r.fat = await chips(FATS);
+      passo(6);
+      if (r.fat !== FATS[0]) {
+        await bot("Sendo mais específico: <b>quanto faturou no mês passado?</b>", 650);
+        const v = await escrever({ rotulo: "Faturamento do mês passado", dica: "Ex.: R$ 18.500", max: 40, pular: ["Prefiro não dizer"] });
+        r.mesPassado = v && dinheiro(v);
+      }
+    }
+    ficha("fat", r.mesPassado ? `${r.fat} · mês passado: ${r.mesPassado}` : r.fat);
+    passo(7);
+
+    const voz = toque.matches ? " Se for mais fácil, fale pelo microfone do teclado." : "";
+    await bot((r.semEmpresa ? "Certo. <b>O que mais te trava para começar?</b>" : (r.mesPassado ? "Obrigado pela franqueza." : "Tudo bem.") + " <b>Quais são hoje os maiores gargalos da sua operação?</b>") + " Pode escrever à vontade." + voz, 850);
+    r.gargalos = await escrever({ rotulo: "Maiores gargalos", dica: "O que trava, atrasa ou custa caro", max: 800, longo: true, pular: ["Prefiro escolher numa lista"] });
+    if (r.gargalos === null) {
+      await bot("Marque tudo o que pesa hoje:", 450);
+      r.gargalos = await lista(r.semEmpresa ? TRAVAS : GARGALOS);
+    }
+    ficha("gargalos", r.gargalos);
+    passo(8);
+
+    await bot("Entendi. E no meio disso tudo, <b>o que mais te preocupa?</b> Aquilo que tira o seu sono e fica na cabeça o dia inteiro.", 950);
+    r.preocupa = await escrever({ rotulo: "O que mais te preocupa", dica: "Pode falar sem filtro", max: 800, longo: true, pular: ["Prefiro contar na conversa"] });
+    ficha("preocupa", r.preocupa || "Conta na conversa");
+    passo(9);
+
+    if (r.semEmpresa) {
+      r.papel = "Vou abrir a empresa";
+    } else {
+      await bot(r.preocupa ? "Obrigado por contar. Vai junto, com as suas palavras." : "Combinado.", 750);
+      await bot("Última pergunta: <b>qual é o seu papel na empresa?</b>", 650);
+      r.papel = await chips(PAPEIS);
+      if (r.papel === "Outro") r.papel = await escrever({ rotulo: "Seu papel na empresa", dica: "Ex.: responsável pelo marketing", max: 60 });
+    }
+    ficha("papel", r.papel);
+    passo(10);
+    r.pronto = true;
+    window.ecMedir?.("consultor_concluido", { origem: r.ctx });
+
+    await bot(`${esc(primeiro(r.nome))}, obrigado pela confiança. E <b>parabéns por ter procurado a gente</b>: olhar de frente para o que trava o negócio é o que faz ele andar.`, 1100);
     await bot(
       `<div class="co-res co-envio">
-        <small>Próximo passo</small>
-        <h4>Continue no WhatsApp.</h4>
-        <p class="co-preco">A mensagem abre pronta. Você revisa e envia.</p>
-        <div class="co-acoes"><a class="cta" href="${linkWhats(mensagem())}" data-lead>Continuar no WhatsApp ${SETA}</a></div>
+        <small>Falta um toque</small>
+        <h4>Agora é com a gente.</h4>
+        <p class="co-preco">Sua mensagem está escrita, com tudo o que você contou. Confira, ajuste o que quiser e envie.</p>
+        <details class="co-ver"><summary>Ler a mensagem antes</summary><p>${esc(mensagem())}</p></details>
+        <div class="co-acoes"><a class="cta" href="${linkWhats(mensagem())}" data-lead>Enviar pelo WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>`,
-      500
+      600
     );
-    fim();
-  }
-
-  function fim(extra) {
     reini.hidden = false;
-    const op = [["de-novo", "Refazer o teste"]];
-    if (extra) op.unshift(extra);
-    chips(op, (k) => {
-      if (k === "whats") return perguntaNome();
-      return iniciar(r.ctx);
-    }, ["de-novo"]);
   }
 
-  // "Continuar no WhatsApp": a cortina se fecha sobre a conversa, o E aparece
+  // plano de interesse (só o rótulo do botão), para a medição
+  const planoDoBotao = () => (/^plano-(\w+)$/.exec(r.ctx || "") || [])[1] || "nao-sei";
+
+  // "Enviar pelo WhatsApp": a cortina se fecha sobre a conversa, o E aparece
   // no meio e o WhatsApp abre nesta mesma aba (no celular, abre o aplicativo).
   log.addEventListener("click", (e) => {
     const lead = e.target.closest("[data-lead]");
     if (!lead || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
     e.preventDefault();
     if (tela.classList.contains("fechando")) return;
-    window.ecMedir?.("generate_lead", { plano: r.tipo || "nao-sei", origem: "consultor-" + (r.ctx || "site") });
+    window.ecMedir?.("generate_lead", { plano: planoDoBotao(), origem: "consultor-" + (r.ctx || "site") });
     const ir = () => location.assign(lead.href);
     if (reduzido.matches) return ir();
     tela.classList.add("fechando");
@@ -433,11 +358,11 @@
   addEventListener("pageshow", () => tela.classList.remove("fechando"));
   reini.addEventListener("click", () => seguro(iniciar)(r.ctx));
 
-  // telas.js avisa quando a tela abre e de qual botão a pessoa veio.
-  // Mesma origem: a conversa continua de onde parou. Outra origem: recomeça.
+  // telas.js avisa quando a tela abre e de qual botão a pessoa veio. Quem já começou a responder
+  // continua de onde parou, mesmo vindo de outro botão: ninguém perde o que escreveu.
   document.addEventListener("e:consultor", (e) => {
     const ctx = e.detail?.ctx || "site";
-    if (rodada && (r.ctx === ctx || ctx === "link")) return;
+    if (rodada && (r.ctx === ctx || ctx === "link" || r.nome)) return;
     seguro(iniciar)(ctx);
   });
 })();

@@ -15,7 +15,7 @@ estilo.css            Estilos do site · formulario.css: estilos do diagnóstico
 e3d.js                O "E" em 3D (Three.js): um canvas fixo desenhado sobre as vagas [data-e]
 app.js                Rolagem, menu, filtro dos planos, palavras que acendem
 telas.js              Telas em <dialog> (Consultor e Projetos)
-consultor.js          Consultor por regras (não é IA): perguntas e indicação de plano
+consultor.js          Consultor E (roteiro fixo, não é IA): ouve o caso e monta a mensagem do WhatsApp
 formulario.js         Diagnóstico: validação e montagem da mensagem do WhatsApp
 zap.js                Botão do WhatsApp no canto inferior direito
 avaliacoes.js         Avaliações do Google (só aparece com dados reais)
