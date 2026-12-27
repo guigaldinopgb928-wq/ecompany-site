@@ -1234,3 +1234,42 @@ a.mk-cel:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 30px 60
   .mk-info > p:not(.mk-num) { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .tela-pf :is(.mk, .mk-lead) { opacity: 1 !important; transform: none !important; transition: none; } }
+
+/* v14: botão do WhatsApp no canto inferior direito. Estreito de propósito: o Safari só usa um fixo para
+   pintar as barras quando ele tem 90% da largura, então a tela infinita não muda. Fica acima do E 3D (30) e
+   abaixo do menu (60), da abertura (80) e do aviso de cookies (70); as telas cheias (dialog) cobrem o botão. */
+.zap {
+  position: fixed; z-index: 50; right: calc(24px + var(--sa-r)); bottom: calc(24px + var(--sa-b));
+  display: flex; align-items: center; height: 60px; padding: 0 22px 0 14px; border-radius: 999px;
+  background: #25d366; color: #04291c; box-shadow: 0 16px 34px -12px rgba(4, 41, 28, .55), 0 2px 6px rgba(4, 13, 39, .18);
+  transition: background .25s, transform .35s var(--ease-out), padding .35s var(--ease-out), box-shadow .35s;
+}
+.zap svg { width: 34px; height: 34px; fill: #fff; flex: none; }
+.zap-t { display: grid; max-width: 170px; margin-left: 12px; overflow: hidden; white-space: nowrap; font-size: 13px; line-height: 1.25; font-weight: 550; transition: max-width .35s var(--ease-out), margin .35s var(--ease-out), opacity .2s; }
+.zap-t b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.zap:hover { background: #2fe273; transform: translateY(-3px); box-shadow: 0 22px 40px -14px rgba(4, 41, 28, .6), 0 2px 6px rgba(4, 13, 39, .18); }
+.zap:active { transform: scale(.97); }
+.zap:focus-visible { border-radius: 999px; outline-color: #fff; outline-offset: 2px; box-shadow: 0 0 0 8px #1457ff; }
+/* no fim da página, o rodapé deixa espaço embaixo: o botão nunca cobre os links */
+.foot { padding-bottom: calc(104px + var(--sa-b)); }
+body.pg-form .fm-pe-in { justify-content: flex-start; column-gap: 48px; }
+@media (max-width: 1100px) {
+  .zap.curto { padding: 0 13px; }
+  .zap.curto .zap-t { max-width: 0; margin-left: 0; opacity: 0; }
+}
+@media (max-width: 760px) {
+  .foot, body.pg-form .fm-pe { padding-bottom: calc(92px + var(--sa-b)); }
+  .zap { right: calc(16px + var(--sa-r)); bottom: calc(16px + var(--sa-b)); height: 56px; padding: 0 18px 0 12px; }
+  .zap svg { width: 32px; height: 32px; }
+  .zap.curto { padding: 0 12px; }
+  /* o aviso de cookies ocupa a largura toda: sobe para o botão continuar à mão */
+  .ck { bottom: 84px; }
+}
+/* tela baixa: o botão não disputa espaço com o topo. As bolinhas repetem as abas Marketing, Tech e Gestão */
+@media (max-width: 760px) and (max-height: 700px) { .hero .dots { visibility: hidden; } }
+@media (max-width: 1100px) and (max-height: 620px) {
+  .zap, .zap.curto { padding: 0 12px; }
+  .zap .zap-t { max-width: 0; margin-left: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .zap, .zap-t { transition: none; } .zap:hover { transform: none; } }
+@media print { .zap { display: none; } }

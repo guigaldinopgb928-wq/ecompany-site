@@ -229,6 +229,13 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   é lisa e se dissolve para baixo, e o `app.js` passa essa mesma cor ao fundo do documento: diferença 0.
   Teste: `faixa-medir.mjs` (scratchpad). Rolando, o site passa por baixo das barras.
 
+**Rodada 15 (27/12/2026).** Botão verde do WhatsApp fixo no canto inferior direito das quatro páginas ("Qualquer dúvida,
+  entre em contato"), com a mensagem pronta "Oi! Vim pelo site da E-Company e tenho uma dúvida." (`.zap` no
+  `estilo.css`, `zap.js`). Até 1100 px de largura o texto aparece no começo e, ao rolar, fica só o símbolo; no
+  formulário e em tela baixa já nasce só o símbolo. Fica por baixo da abertura, do menu e das telas cheias. O rodapé ganhou espaço
+  embaixo para o botão nunca cobrir os links. O clique vira `clique_whatsapp` no Google e `Contact` na Meta, só com permissão.
+  Estreito de propósito: não vira faixa no Safari (conferido com a sonda).
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

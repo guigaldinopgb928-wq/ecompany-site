@@ -24,7 +24,7 @@ if (destino === raiz || destino.startsWith(raiz + "\\") || destino.startsWith(ra
 }
 
 const PAGINAS = ["index.html", "privacidade.html", "termos.html", "diagnostico.html"];
-const ARQUIVOS = [...PAGINAS, "estilo.css", "formulario.css", "app.js", "avaliacoes.js", "consentimento.js", "consultor.js", "e3d.js", "formulario.js", "telas.js"];
+const ARQUIVOS = [...PAGINAS, "estilo.css", "formulario.css", "app.js", "avaliacoes.js", "consentimento.js", "consultor.js", "e3d.js", "formulario.js", "telas.js", "zap.js"];
 const PASTAS = ["img", "vendor"];
 
 mkdirSync(destino, { recursive: true });

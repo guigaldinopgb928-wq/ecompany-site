@@ -17,6 +17,7 @@ app.js                Rolagem, menu, filtro dos planos, palavras que acendem
 telas.js              Telas em <dialog> (Consultor e Projetos)
 consultor.js          Consultor por regras (não é IA): perguntas e indicação de plano
 formulario.js         Diagnóstico: validação e montagem da mensagem do WhatsApp
+zap.js                Botão do WhatsApp no canto inferior direito
 avaliacoes.js         Avaliações do Google (só aparece com dados reais)
 consentimento.js      Cookies: Google Analytics e Pixel da Meta só depois do "Aceitar"
 vendor/three/         Three.js r181 (licença MIT)

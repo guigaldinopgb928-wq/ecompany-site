@@ -5,8 +5,8 @@
      anúncio do Google ficam sempre negados.
    - Meta: sem coleta automática de cliques e textos (autoConfig desligado) e sem
      "correspondência avançada": nenhum nome, telefone ou resposta vai para a Meta.
-     Eventos enviados: PageView, Lead (ida para o WhatsApp), ConsultorResultado e
-     TelaAberta, só com o plano e a origem do clique.
+     Eventos enviados: PageView, Lead (ida para o WhatsApp), Contact (botão do WhatsApp),
+     ConsultorResultado e TelaAberta, só com o plano e a origem do clique.
    - A escolha fica no navegador (localStorage "ec-consentimento") por 12 meses.
      "Preferências de cookies" (rodapé e política) muda a escolha a qualquer hora.
      Retirar a permissão apaga os cookies do Analytics (_ga) e do Pixel (_fbp, _fbc).
@@ -120,6 +120,7 @@
   const PARA_META = {
     generate_lead: (d) => ["track", "Lead", { content_name: String(d.plano || "nao-sei"), content_category: String(d.origem || "site") }],
     consultor_resultado: (d) => ["trackCustom", "ConsultorResultado", { plano: String(d.plano || "") }],
+    clique_whatsapp: (d) => ["track", "Contact", { content_category: String(d.origem || "site") }],
     tela_aberta: (d) => ["trackCustom", "TelaAberta", { tela: String(d.tela || "") }],
   };
 
