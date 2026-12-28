@@ -243,6 +243,11 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   trabalho junto do comercial) e os três passos depois da conversa, no fecho. Corrigido: a cortina escondida deixava a
   tela do Consultor rolar para o lado. Privacidade e termos atualizados.
 
+**Rodada 17 (27/12/2026).** Seção nova "Para quem é" (#para-quem), entre os números e "Onde o seu e-commerce trava": donos de
+  e-commerce, donos de SaaS e empresas de serviço, em três barras que formam o E. A barra inteira abre o Consultor E, que
+  recebe a pessoa pelo tipo de negócio e troca as sugestões de ramo e de gargalos. Já atendidos, segundo o Guilherme: loja de
+  roupa física, loja virtual, corretor de imóveis, construtor e pintor. SaaS é público-alvo: não dizer que já atendemos.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

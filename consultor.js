@@ -35,18 +35,29 @@
     "plano-performance": ["Plano Performance", "Vi que você se interessou pelo plano <b>Performance</b>."],
     "plano-master": ["Plano AI Master", "Vi que você se interessou pelo <b>AI Master</b>."],
     planos: ["Descobrir o plano certo", "Para indicar o plano certo, o especialista precisa entender a sua operação."],
+    "para-ecommerce": ["Tenho um e-commerce e quero escalar", "Vi que você tem um <b>e&#8209;commerce</b> e quer escalar."],
+    "para-saas": ["Tenho um SaaS e quero escalar", "Vi que você tem um <b>SaaS</b> e quer escalar."],
+    "para-servicos": ["Tenho uma empresa de serviço e quero escalar", "Vi que você tem uma <b>empresa de serviço</b> e quer escalar."],
     cenarios: ["Descobrir o plano certo", "Para mostrar o caminho certo, preciso entender a sua operação."],
     especialista: ["Falar com um especialista", "Antes de te passar para um especialista, preciso entender a sua operação."],
     portfolio: ["Loja ou site como os do portfólio", "Vi que você olhou os nossos projetos."],
   };
 
   /* ---------- opções ---------- */
-  const RAMOS = ["Moda e acessórios", "Beleza e saúde", "Alimentação", "Casa e decoração", "Eletrônicos", "Serviços"];
+  const RAMOS = ["Moda e acessórios", "Beleza e saúde", "Alimentação", "Casa e decoração", "Eletrônicos", "Serviços", "SaaS (software)"];
+  const RAMOS_SAAS = ["Gestão e finanças", "Vendas e marketing", "Educação", "Saúde", "Inteligência artificial"];
+  const RAMOS_SERVICO = ["Imóveis", "Construção", "Pintura e reforma", "Saúde e estética", "Alimentação", "Loja física"];
   const FATS = ["Ainda não faturo", "Até R$ 10 mil", "R$ 10 mil a 15 mil", "R$ 15 mil a 20 mil", "R$ 20 mil a 30 mil", "R$ 30 mil a 50 mil", "R$ 50 mil a 100 mil", "R$ 100 mil a 500 mil", "Acima de R$ 500 mil"];
   const GARGALOS = ["Vendo pouco", "Anúncio caro ou sem retorno", "Dependo do marketplace", "A loja não converte", "Atendimento demorado", "Estoque e entrega", "Não sei quanto sobra", "Equipe", "Tudo depende de mim"];
+  const GARGALOS_SAAS = ["Poucos clientes novos", "Testam e não assinam", "Cliente cancela cedo", "Anúncio caro ou sem retorno", "Atendimento demorado", "Não sei quanto custa cada cliente", "Equipe", "Tudo depende de mim"];
+  const GARGALOS_SERVICO = ["Poucos orçamentos", "Dependo de indicação", "Anúncio caro ou sem retorno", "Faço orçamento e não fecho", "Atendimento demorado", "Não sei quanto sobra", "Equipe", "Tudo depende de mim"];
   const TRAVAS = ["Dinheiro para começar", "Não sei por onde começar", "Escolher o produto", "Achar fornecedor", "Criar a loja", "Falta de tempo", "Medo de errar"];
   const PAPEIS = ["Dono(a) ou sócio(a)", "CEO", "CFO", "Diretor(a)", "Gerente", "Outro"];
   const PASSOS = 10;
+
+  // as sugestões mudam com o tipo de negócio (o botão "Para quem é" ou o ramo que a pessoa disse)
+  const eSaas = () => r.ctx === "para-saas" || /\bsaas\b|software/i.test(r.ramo || "");
+  const eServico = () => r.ctx === "para-servicos" || /^servi[cç]os?$/i.test(r.ramo || "");
 
   /* ---------- arrumar o que a pessoa digita ---------- */
   const NAO_TEM = /^(n[aã]o|sem|nenhum)\b/i;
@@ -272,7 +283,7 @@
     passo(3);
 
     await bot(r.semEmpresa ? "Entendi, você está no começo. <b>Em qual ramo você quer entrar?</b>" : "<b>Qual é o ramo da empresa?</b>", 650);
-    r.ramo = await escrever({ rotulo: "Ramo da empresa", dica: "Escreva ou escolha abaixo", atalhos: RAMOS });
+    r.ramo = await escrever({ rotulo: "Ramo da empresa", dica: "Escreva ou escolha abaixo", atalhos: eSaas() ? RAMOS_SAAS : eServico() ? RAMOS_SERVICO : RAMOS });
     ficha("ramo", r.ramo);
     passo(4);
 
@@ -301,7 +312,7 @@
     r.gargalos = await escrever({ rotulo: "Maiores gargalos", dica: "O que trava, atrasa ou custa caro", max: 800, longo: true, pular: ["Prefiro escolher numa lista"] });
     if (r.gargalos === null) {
       await bot("Marque tudo o que pesa hoje:", 450);
-      r.gargalos = await lista(r.semEmpresa ? TRAVAS : GARGALOS);
+      r.gargalos = await lista(r.semEmpresa ? TRAVAS : eSaas() ? GARGALOS_SAAS : eServico() ? GARGALOS_SERVICO : GARGALOS);
     }
     ficha("gargalos", r.gargalos);
     passo(8);
