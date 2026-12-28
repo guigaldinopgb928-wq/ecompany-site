@@ -24,13 +24,13 @@
   /* ---------- de onde a pessoa veio ---------- */
   const CONTEXTOS = {
     "topo-marketing": ["Vender mais (marketing)", "Vi que você quer vender mais."],
-    "topo-tech": ["Automatizar a loja (tecnologia e IA)", "Vi que você quer automatizar a sua loja."],
+    "topo-tech": ["Automatizar o negócio (tecnologia e IA)", "Vi que você quer automatizar o seu negócio."],
     "topo-lojas": ["Loja própria vendendo", "Vi que você quer a sua loja vendendo."],
     "topo-gestao": ["Gestão e controle da operação", "Vi que você quer a operação no controle: margem, estoque e caixa."],
     sistemas: ["Sistema próprio (CRM, loja, estoque)", "Vi que você quer ver os nossos sistemas. A demonstração é ao vivo, com um especialista."],
     "projeto-ao-vivo": ["Ver um projeto ao vivo", "Esse projeto não tem link aberto: o especialista mostra ao vivo, na conversa."],
     relatorio: ["Relatório semanal e gestão", "Vi que você quer ver o nosso relatório. Os números de cada cliente são dele: o especialista mostra um exemplo ao vivo, na conversa."],
-    solucoes: ["Plano para a loja", "Vi que você quer um plano para a sua loja."],
+    solucoes: ["Plano para o negócio", "Vi que você quer um plano para o seu negócio."],
     "plano-ecom": ["Plano Ecom", "Vi que você se interessou pelo plano <b>Ecom</b>."],
     "plano-performance": ["Plano Performance", "Vi que você se interessou pelo plano <b>Performance</b>."],
     "plano-master": ["Plano AI Master", "Vi que você se interessou pelo <b>AI Master</b>."],

@@ -165,3 +165,12 @@ html:not(.js) .fm-passos, html:not(.js) .fm-barra { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .fm-etapa.on, .fm-pronto-ico { animation: none !important; }
 }
+
+/* telas bem estreitas (320 a 370 px): sem isto, a faixa do topo empurrava a página para além da borda */
+@media (max-width: 370px) {
+  .fm-grid { grid-template-columns: minmax(0, 1fr); }
+  .fm-intro { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; }
+  .fm-intro .eyebrow { white-space: normal; letter-spacing: .1em; }
+  .fm-intro .eyebrow::before { display: none; }
+  .fm-intro .display { font-size: 24px; }
+}

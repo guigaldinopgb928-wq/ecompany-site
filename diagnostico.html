@@ -10,8 +10,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Diagnóstico do seu e-commerce · E-Company</title>
-  <meta name="description" content="Conte como está o seu e-commerce em 3 etapas rápidas e continue a conversa com a E-Company no WhatsApp.">
+  <title>Diagnóstico do seu negócio · E-Company</title>
+  <meta name="description" content="Conte como está o seu negócio em 3 etapas rápidas e continue a conversa com a E-Company no WhatsApp.">
   <meta name="theme-color" content="#081a43">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <script>
@@ -63,7 +63,7 @@
       <div class="fm-slot e-slot" data-e="fecho"><img class="e-static" data-inteiro src="img/e-marca.svg" alt="" width="214" height="222"></div>
       <p class="eyebrow">Diagnóstico E&#8209;Company</p>
       <h1 class="display">Vamos montar o<br><span class="accent">seu crescimento.</span></h1>
-      <p class="fm-lead">Conte como está o seu e&#8209;commerce hoje. No final, o WhatsApp da E&#8209;Company abre com tudo preenchido: é só tocar em enviar.</p>
+      <p class="fm-lead">Conte como está o seu negócio hoje. No final, o WhatsApp da E&#8209;Company abre com tudo preenchido: é só tocar em enviar.</p>
       <ul class="fm-garantias">
         <li><svg class="icon"><use href="#i-clock"/></svg>3 etapas, cerca de 2 minutos</li>
         <li><svg class="icon"><use href="#i-chat"/></svg>Você conversa direto com o time da E&#8209;Company</li>
@@ -118,7 +118,7 @@
         <legend>Sobre a empresa</legend>
 
         <div class="fm-campo">
-          <label for="f-empresa">Nome da empresa ou da loja</label>
+          <label for="f-empresa">Nome da empresa</label>
           <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="90" placeholder="Ex.: Loja Aurora" required>
           <p class="fm-msg" data-msg="Digite o nome da empresa."></p>
         </div>
@@ -138,6 +138,10 @@
               <option>Pet</option>
               <option>Infantil</option>
               <option>Esporte e fitness</option>
+              <option>SaaS e software</option>
+              <option>Imóveis</option>
+              <option>Construção, pintura e reforma</option>
+              <option>Outros serviços</option>
               <option value="outro">Outro</option>
             </select>
             <p class="fm-msg" data-msg="Escolha o nicho."></p>
@@ -151,14 +155,14 @@
 
         <div class="fm-campo">
           <label for="f-vende">O que você vende?</label>
-          <input id="f-vende" name="vende" type="text" maxlength="120" placeholder="Ex.: roupas fitness femininas" required>
+          <input id="f-vende" name="vende" type="text" maxlength="120" placeholder="Ex.: roupa fitness, software, pintura" required>
           <p class="fm-msg" data-msg="Conte o que você vende."></p>
         </div>
 
         <fieldset class="fm-campo fm-grupo">
           <legend>Faturamento mensal</legend>
           <div class="chips">
-            <label><input type="radio" name="faturamento" value="Ainda não vendo online" required><span>Ainda não vendo online</span></label>
+            <label><input type="radio" name="faturamento" value="Ainda não faturo" required><span>Ainda não faturo</span></label>
             <label><input type="radio" name="faturamento" value="Até R$ 10 mil"><span>Até R$ 10 mil</span></label>
             <label><input type="radio" name="faturamento" value="R$ 10 mil a R$ 50 mil"><span>R$ 10 mil a 50 mil</span></label>
             <label><input type="radio" name="faturamento" value="R$ 50 mil a R$ 100 mil"><span>R$ 50 mil a 100 mil</span></label>
@@ -170,8 +174,8 @@
         </fieldset>
 
         <div class="fm-campo">
-          <label for="f-site">Site ou Instagram da loja <small>(opcional)</small></label>
-          <input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Ex.: @sualoja ou sualoja.com.br">
+          <label for="f-site">Site ou Instagram da empresa <small>(opcional)</small></label>
+          <input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="Ex.: @suaempresa ou suaempresa.com.br">
         </div>
 
         <div class="fm-acoes">
@@ -187,11 +191,11 @@
         <fieldset class="fm-campo fm-grupo">
           <legend>Pode marcar mais de uma opção</legend>
           <div class="chips chips-col">
-            <label><input type="checkbox" name="quero" value="Criar minha loja virtual" data-chave="loja-criar"><span>Criar minha loja virtual</span></label>
-            <label><input type="checkbox" name="quero" value="Melhorar minha loja atual" data-chave="loja-melhorar"><span>Melhorar minha loja atual</span></label>
+            <label><input type="checkbox" name="quero" value="Criar minha loja ou site" data-chave="loja-criar"><span>Criar minha loja ou site</span></label>
+            <label><input type="checkbox" name="quero" value="Melhorar a loja ou o site que já tenho" data-chave="loja-melhorar"><span>Melhorar a loja ou o site que já tenho</span></label>
             <label><input type="checkbox" name="quero" value="Plano de marketing e tráfego pago" data-chave="marketing"><span>Plano de marketing e tráfego pago</span></label>
             <label><input type="checkbox" name="quero" value="Criativos para anúncios" data-chave="criativos"><span>Criativos para anúncios</span></label>
-            <label><input type="checkbox" name="quero" value="Colocar IA e automação na loja" data-chave="ia"><span>Colocar IA e automação na loja</span></label>
+            <label><input type="checkbox" name="quero" value="Colocar IA e automação no negócio" data-chave="ia"><span>Colocar IA e automação no negócio</span></label>
             <label><input type="checkbox" name="quero" value="Organizar gestão e financeiro" data-chave="gestao"><span>Organizar gestão e financeiro</span></label>
             <label><input type="checkbox" name="quero" value="Ver o portfólio da E-Company" data-chave="portfolio"><span>Ver o portfólio da E&#8209;Company</span></label>
             <label><input type="checkbox" name="quero" value="Ainda não sei, quero uma orientação" data-chave="orientacao"><span>Ainda não sei, quero uma orientação</span></label>

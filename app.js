@@ -15,7 +15,7 @@
     // cada botão abre o Consultor E já sabendo o interesse (telas.js);
     // sem JavaScript, leva ao formulário (diagnostico.html)
     { chave: "marketing", palavra: "MARKETING", cta: "Quero vender mais", href: "diagnostico.html?quero=marketing&origem=topo-marketing", ctx: "topo-marketing" },
-    { chave: "tech", palavra: "TECH", cta: "Quero automatizar minha loja", href: "diagnostico.html?quero=ia&origem=topo-tech", ctx: "topo-tech" },
+    { chave: "tech", palavra: "TECH", cta: "Quero automatizar", href: "diagnostico.html?quero=ia&origem=topo-tech", ctx: "topo-tech" },
     { chave: "gestao", palavra: "GESTÃO", cta: "Quero saber quanto sobra", href: "diagnostico.html?quero=gestao&origem=topo-gestao", ctx: "topo-gestao" },
   ];
   let atual = 0;

@@ -248,6 +248,11 @@ a abertura rodava a ~14 quadros/s com paradas de até 0,8 s; agora ~60 quadros/s
   recebe a pessoa pelo tipo de negócio e troca as sugestões de ramo e de gargalos. Já atendidos, segundo o Guilherme: loja de
   roupa física, loja virtual, corretor de imóveis, construtor e pintor. SaaS é público-alvo: não dizer que já atendemos.
 
+**Rodada 18 (27/12/2026).** Textos do site para os três públicos (e-commerce como principal, SaaS e empresas de serviço): título do
+  Google, botões, "Onde o seu negócio trava", planos (menos o Ecom, que é de loja), rodapé, formulário (ramos novos: SaaS, imóveis, construção e
+  serviços), termos e privacidade. Seguem falando de e-commerce, de propósito: "+250 novos e-commerces", a história do Guilherme e os
+  depoimentos. Corrigido em tela de 320 px: formulário cortado à direita e botão verde por cima do botão principal.
+
 **Google Meu Negócio:** kit em `google-meu-negocio/` (textos, serviços, produtos, 5 postagens,
 fotos). Produtos (planos) e postagens ainda não foram lançados no perfil.
 

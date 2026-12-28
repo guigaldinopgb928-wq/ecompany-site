@@ -176,7 +176,7 @@
     const quero = $$('input[name="quero"]:checked', form).map((c) => c.value);
     const nicho = f.nicho.value === "outro" ? limpo(f.nichoOutro.value) : limpo(f.nicho.value);
     const linhas = [
-      "Olá, E-Company! Vim pelo site e quero conversar sobre o meu e-commerce.",
+      "Olá, E-Company! Vim pelo site e quero conversar sobre o meu negócio.",
       "",
       `*Nome:* ${limpo(f.nome.value)}`,
       `*Cargo:* ${limpo(f.cargo.value)}`,
